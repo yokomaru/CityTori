@@ -94,6 +94,8 @@ export default class extends Controller {
 
     this.latitudeTarget.value = "";
     this.longitudeTarget.value = "";
+    this.keepLocationTarget.checked = true;
+    this.toggleLocationFields();
 
     this.showLoading();
   }
