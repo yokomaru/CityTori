@@ -70,6 +70,15 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
       - name: Prepare RuboCop cache
         uses: actions/cache@v6.1.0
         env:
@@ -82,6 +91,9 @@ jobs:
 
       - name: Lint code for consistent style
         run: bin/rubocop -f github
+
+      - name: Lint JavaScript and ERB
+        run: npm run lint
 
   test:
     runs-on: ubuntu-latest
