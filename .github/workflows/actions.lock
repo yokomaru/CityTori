@@ -7,10 +7,10 @@ workflows:
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'browser-actions/setup-chrome@v2.2.0'
-        - 'ruby/setup-ruby@v1.336.0'
+        - 'ruby/setup-ruby@v1.346.0'
     '.github/workflows/deploy.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.336.0'
+        - 'ruby/setup-ruby@v1.346.0'
         - 'webfactory/ssh-agent@v0.10.0'
 dependencies:
     'actions/cache@v6.1.0':
@@ -28,9 +28,9 @@ dependencies:
         commit: 'sha1-48ad923757ca74d66703209fe939badbdf80f2f4'
         owner_id: 77263318
         repo_id: 327321858
-    'ruby/setup-ruby@v1.336.0':
-        ref: 'v1.336.0'
-        commit: 'sha1-de492cf36cbab201753d720ce4f4e336cd688c94'
+    'ruby/setup-ruby@v1.346.0':
+        ref: 'v1.346.0'
+        commit: 'sha1-13841a643d859a0b8166ebb0211afbf488121be4'
         owner_id: 210414
         repo_id: 231208785
     'webfactory/ssh-agent@v0.10.0':
