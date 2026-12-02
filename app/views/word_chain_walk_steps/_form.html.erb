@@ -115,6 +115,16 @@
                  variant: :success,
                  title: "位置情報を取得できました。",
                  message: "場所の記録は任意です。" %>
+
+        <label>
+          <input
+            type="checkbox"
+            checked
+            data-geolocation-target="keepLocation"
+            data-action="change->geolocation#toggleLocationFields"
+          >
+          この記録に位置情報を残す
+        </label>
     </div>
 
     <div data-geolocation-target="failedStatus" hidden>
