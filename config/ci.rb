@@ -2,8 +2,10 @@
 
 CI.run do
   step "Setup", "bin/setup --skip-server"
+  step "Setup: JavaScript dependencies", "npm ci"
 
-  step "Style: Ruby", "bin/rubocop"
+  step "Style: Ruby, JavaScript, and ERB", "bin/lint"
+  step "Test: RSpec", "bundle exec rspec"
 
   step "Security: Gem audit", "bin/bundler-audit"
   step "Security: Importmap vulnerability audit", "bin/importmap audit"
