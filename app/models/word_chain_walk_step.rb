@@ -43,6 +43,22 @@ class WordChainWalkStep < ApplicationRecord
     normalize_char(removal_dash_word[-1])
   end
 
+  def save_with_image(image)
+    return false unless valid?
+
+    begin
+      processed_image = ImageMetadataRemover.new(image, content_type: self.image.blob.content_type).call
+      processed_file = processed_image[:io]
+      self.image = processed_image
+      save
+    rescue Vips::Error
+      errors.add(:image, "画像を処理できませんでした")
+      false
+    ensure
+      processed_file&.close!
+    end
+  end
+
   def located?
     latitude.present? && longitude.present?
   end
