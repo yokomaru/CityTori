@@ -11,7 +11,7 @@ if Rails.env.development?
       policy.script_src :self
       policy.style_src :self, "https://fonts.googleapis.com", "https://cdn.jsdelivr.net", "https://unpkg.com"
       policy.font_src :self, "https://fonts.gstatic.com", "https://cdn.jsdelivr.net"
-      policy.img_src :self, :blob, "https://*.tile.openstreetmap.org"
+      policy.img_src :self, :blob, :data, "https://*.tile.openstreetmap.org"
       policy.connect_src :self
       policy.object_src :none
       policy.base_uri :self
