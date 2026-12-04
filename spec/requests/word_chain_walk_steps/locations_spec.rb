@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'WordChainWalks::Completions', type: :request do
+RSpec.describe 'WordChainWalks::Locations', type: :request do
   let(:user) { FactoryBot.create(:user) }
   let(:other_user) { FactoryBot.create(:user) }
   let(:word_chain_walk) do
