@@ -991,6 +991,7 @@ main:has(.walk-index-page) {
   margin: 0 auto;
   padding-block: 16px 24px;
   border-bottom: dashed 1px #054643;
+  background-image: url("walk-target-background.png");
   background-position: center bottom;
   background-repeat: no-repeat;
   background-size: contain;
