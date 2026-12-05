@@ -42,6 +42,10 @@ class WordChainWalkStep < ApplicationRecord
     normalize_char(removal_dash_word[-1])
   end
 
+  def located?
+    latitude.present? && longitude.present?
+  end
+
   private
 
   def normalize_char(char)
