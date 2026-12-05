@@ -89,7 +89,7 @@ class WordChainWalkStep < ApplicationRecord
 
   def latitude_and_longitude_must_be_both_present_or_blank
     return if latitude.blank? && longitude.blank?
-    return if latitude.present? && longitude.present?
+    return if located?
 
     errors.add(:base, "緯度と経度は両方入力してください")
   end
