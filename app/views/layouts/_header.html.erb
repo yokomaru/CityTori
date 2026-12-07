@@ -41,8 +41,8 @@
 
           <li class="border-t border-[#C9DBD7]">
             <%= button_to "ログアウト",
-                          logout_path,
-                          method: :post,
+                          session_path,
+                          method: :delete,
                           form_class: "w-full",
                           class: "min-h-11 w-full cursor-pointer px-4 py-2 text-left" %>
           </li>

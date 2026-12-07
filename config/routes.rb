@@ -15,7 +15,7 @@ Rails.application.routes.draw do
 
   get "/auth/:provider/callback", to: "sessions#create"
   get "/auth/failure", to: "sessions#failure"
-  post "/logout", to: "sessions#destroy"
+  resource :session, only: :destroy
 
   resources :word_chain_walks, only: %i[index create show destroy] do
     get :map, on: :member
