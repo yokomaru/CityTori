@@ -59,7 +59,10 @@ RSpec.describe WordChainWalk, type: :model do
   end
 
   it 'started_atが空の時無効であること' do
-    word_chain_walk = FactoryBot.build(:word_chain_walk, started_at: nil)
+    user = FactoryBot.create(:user)
+    word_chain_walk = described_class.new(user: user, started_at: nil)
+
+    expect(word_chain_walk.started_at).to be_nil
     expect(word_chain_walk).to be_invalid
   end
 
