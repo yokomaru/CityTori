@@ -5,12 +5,7 @@ RSpec.describe "Walk interaction checks", type: :system do
 
   before do
     driven_by(:selenium_chrome_headless)
-    OmniAuth.config.test_mode = true
-    OmniAuth.config.mock_auth[:google_oauth2] = OmniAuth::AuthHash.new(
-      provider: user.provider, uid: user.uid,
-      info: { email: user.email, name: user.name }
-    )
-    visit "/auth/google_oauth2/callback"
+    log_in(user)
   end
 
   scenario "地図から詳細へ進み、選択した記録のある地図へ戻る" do
