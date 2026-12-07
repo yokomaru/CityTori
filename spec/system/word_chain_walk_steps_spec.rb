@@ -3,6 +3,7 @@ require 'rails_helper'
 RSpec.describe 'WordChainWalkSteps', type: :system do
   before do
     driven_by(:selenium_chrome_headless)
+    log_in(user)
   end
 
   let(:user) { FactoryBot.create(:user) }
@@ -22,8 +23,6 @@ RSpec.describe 'WordChainWalkSteps', type: :system do
   end
 
   scenario 'ステップ詳細画面からメモが編集できること' do
-    log_in(user)
-
     visit word_chain_walk_word_chain_walk_step_path(word_chain_walk, word_chain_walk_step)
     click_link 'メモを編集', exact: true
     fill_in 'メモ', with: 'メモを更新した'
@@ -36,8 +35,6 @@ RSpec.describe 'WordChainWalkSteps', type: :system do
   end
 
   scenario 'キャンセルを押したらステップ詳細画面からメモが編集されないこと' do
-    log_in(user)
-
     visit word_chain_walk_word_chain_walk_step_path(word_chain_walk, word_chain_walk_step)
     click_link 'メモを編集', exact: true
     fill_in 'メモ', with: 'メモを更新した'

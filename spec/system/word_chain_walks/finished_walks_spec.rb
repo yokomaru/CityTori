@@ -3,15 +3,15 @@ require 'rails_helper'
 RSpec.describe 'FinishedWalks', type: :system do
   before do
     driven_by(:selenium_chrome_headless)
+    log_in(user)
   end
 
   let(:user) { FactoryBot.create(:user) }
   let(:word_chain_walk) { FactoryBot.create(:word_chain_walk, user: user, start_char: 'り') }
   let!(:word_chain_walk_step) { FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'りんご', latitude: 35.6586, longitude: 139.7454) }
 
-  scenario '完了済みの散歩でタイムラインと地図を切り替えられる' do
-    log_in(user)
 
+  scenario '完了済みの散歩でタイムラインと地図を切り替えられる' do
     word_chain_walk_step
 
     word_chain_walk.update!(finished_at: Time.current)
@@ -28,8 +28,6 @@ RSpec.describe 'FinishedWalks', type: :system do
   end
 
   scenario '地図のマーカーをクリックすると対応する記録の情報が表示される' do
-    log_in(user)
-
     word_chain_walk_step
 
     word_chain_walk.update!(finished_at: Time.current)
@@ -46,8 +44,6 @@ RSpec.describe 'FinishedWalks', type: :system do
   end
 
   scenario '地図のピンを押して表示されたカードから記録の詳細画面に移動できる' do
-    log_in(user)
-
     word_chain_walk_step
 
     word_chain_walk.update!(finished_at: Time.current)

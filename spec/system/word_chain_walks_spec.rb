@@ -3,6 +3,7 @@ require 'rails_helper'
 RSpec.describe 'WordChainWalks', type: :system do
   before do
     driven_by(:selenium_chrome_headless)
+    log_in(user)
   end
 
   let(:user) { FactoryBot.create(:user) }
@@ -22,7 +23,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario '位置情報を取得できた場合は記録できること' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     begin
@@ -50,7 +50,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario '位置情報を取得できなかった場合でも記録できること' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     begin
@@ -78,8 +77,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario 'モーダルからステップを登録できること' do
-    log_in(user)
-
     visit word_chain_walk_path(word_chain_walk)
 
     begin
@@ -120,8 +117,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario '登録失敗時、エラーの表示がモーダル内で確認できること' do
-    log_in(user)
-
     visit word_chain_walk_path(word_chain_walk)
 
     begin
@@ -146,7 +141,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario 'モーダルを閉じて再度開くと入力内容がリセットされる' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     attach_file(
@@ -173,7 +167,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario 'Escキーでモーダルを閉じて再度開くと入力内容がリセットされる' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     attach_file(
@@ -201,7 +194,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario 'モーダルを閉じて再度開くとエラー表示がリセットされる' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     begin
@@ -238,7 +230,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario 'モーダルを閉じると画像プレビューがリセットされる' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     attach_file(
@@ -264,7 +255,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario 'モーダルを再度開くと位置情報を再取得する' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     begin
@@ -303,8 +293,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario 'んで終わる単語を登録した場合、confirmにyesと答えると散歩が終了すること' do
-    log_in(user)
-
     visit word_chain_walk_path(word_chain_walk)
 
     begin
@@ -337,8 +325,6 @@ RSpec.describe 'WordChainWalks', type: :system do
   end
 
   scenario 'んで終わる単語を登録した場合、confirmにnoと答えると散歩が終了しないこと' do
-    log_in(user)
-
     visit word_chain_walk_path(word_chain_walk)
 
     begin
