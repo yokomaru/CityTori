@@ -18,9 +18,9 @@ Rails.application.routes.draw do
   post "/logout", to: "sessions#destroy"
 
   resources :word_chain_walks, only: %i[index create show destroy] do
-    get :map, on: :member
     scope module: :word_chain_walks do
       resource :completion, only: %i[show update]
+      resource :map, only: :show
     end
     resources :word_chain_walk_steps, only: %i[create show edit update] do
       delete "latest", on: :collection, action: :destroy_latest

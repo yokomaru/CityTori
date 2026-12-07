@@ -41,7 +41,7 @@ RSpec.describe 'FinishedWalks', type: :system do
     )
     word_chain_walk.update!(finished_at: Time.current)
 
-    visit map_word_chain_walk_path(word_chain_walk)
+    visit word_chain_walk_map_path(word_chain_walk)
 
     within 'nav[aria-label="場所のある記録"]' do
       expect(page).to have_link('1. りんご', exact: true)
@@ -57,7 +57,7 @@ RSpec.describe 'FinishedWalks', type: :system do
 
     word_chain_walk.update!(finished_at: Time.current)
 
-    visit map_word_chain_walk_path(word_chain_walk)
+    visit word_chain_walk_map_path(word_chain_walk)
 
     within '#walk-map-container' do
       find("a[href='#{word_chain_walk_word_chain_walk_step_path(word_chain_walk, word_chain_walk_step)}']").click
@@ -75,7 +75,7 @@ RSpec.describe 'FinishedWalks', type: :system do
 
     word_chain_walk.update!(finished_at: Time.current)
 
-    visit map_word_chain_walk_path(word_chain_walk)
+    visit word_chain_walk_map_path(word_chain_walk)
 
     word_chain_walk_step_path = word_chain_walk_word_chain_walk_step_path(word_chain_walk, word_chain_walk_step)
 
