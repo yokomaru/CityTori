@@ -17,4 +17,16 @@ RSpec.describe WordChainWalksHelper, type: :helper do
 
     expect(helper.formatted_allowed_start_chars(word_chain_walk.allowed_start_chars)).to eq('「ぼ」「ぽ」')
   end
+
+  it '位置情報がある記録の地図用データを元の記録番号と記録順で返すこと' do
+    word_chain_walk = FactoryBot.build_stubbed(:word_chain_walk)
+    first_step = FactoryBot.build_stubbed(:word_chain_walk_step, word_chain_walk: word_chain_walk, word: 'りんご', latitude: 35.6812, longitude: 139.7671)
+    second_step = FactoryBot.build_stubbed(:word_chain_walk_step, word_chain_walk: word_chain_walk, word: 'ごりら')
+    third_step = FactoryBot.build_stubbed(:word_chain_walk_step, word_chain_walk: word_chain_walk, word: 'らっぱ', latitude: 35.6895, longitude: 139.6917)
+
+    locations = helper.walk_map_locations(word_chain_walk, [ third_step, second_step, first_step ])
+
+    expect(locations.pluck(:number)).to eq([ 1, 3 ])
+    expect(locations.pluck(:id)).to eq([ first_step.id, third_step.id ])
+  end
 end
