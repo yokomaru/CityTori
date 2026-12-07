@@ -12,4 +12,19 @@ module WordChainWalksHelper
   def formatted_allowed_start_chars(chars)
     chars.map { |char| "「#{char}」" }.join
   end
+
+  def walk_map_locations(word_chain_walk, steps)
+    steps.reverse_each.with_index(1).filter_map do |step, number|
+      next unless step.located?
+      {
+        number: number,
+        word: step.word,
+        latitude: step.latitude,
+        longitude: step.longitude,
+        image: word_chain_walk_word_chain_walk_step_image_path(word_chain_walk, step, variant: :thumbnail),
+        id: step.id,
+        url: word_chain_walk_word_chain_walk_step_path(word_chain_walk, step)
+      }
+    end
+  end
 end

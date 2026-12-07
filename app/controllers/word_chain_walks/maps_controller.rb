@@ -9,18 +9,6 @@ class WordChainWalks::MapsController < ApplicationController
       return
     end
 
-    @locations = @word_chain_walk_steps.reverse_each.with_index(1).filter_map do |step, number|
-      next unless step.located?
-      {
-        number: number,
-        word: step.word,
-        latitude: step.latitude,
-        longitude: step.longitude,
-        image: word_chain_walk_word_chain_walk_step_image_path(@word_chain_walk, step, variant: :thumbnail),
-        id: step.id,
-        url: word_chain_walk_word_chain_walk_step_path(@word_chain_walk, step)
-      }
-    end
     @selected_step = @word_chain_walk_steps.find do |step|
       step.id.to_s == params[:selected_step] && step.located?
     end
