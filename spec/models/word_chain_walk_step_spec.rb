@@ -60,6 +60,18 @@ RSpec.describe WordChainWalkStep, type: :model do
     expect(word_chain_walk_step.errors[:word]).to include('はひらがなとのばし棒(ー)で入力してください')
   end
 
+  it 'wordに「ゐ」が含まれる場合は無効であること' do
+    next_step = FactoryBot.build(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'りゐ')
+    expect(next_step).to be_invalid
+    expect(next_step.errors[:word]).to include('はひらがなとのばし棒(ー)で入力してください')
+  end
+
+  it 'wordに「ゑ」が含まれる場合は無効であること' do
+    next_step = FactoryBot.build(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'りゑ')
+    expect(next_step).to be_invalid
+    expect(next_step.errors[:word]).to include('はひらがなとのばし棒(ー)で入力してください')
+  end
+
   describe "しりとりがつながるかどうか" do
     context "1つ目の見つけたことば" do
       it '散歩の開始文字から始まる場合は有効であること' do
@@ -70,6 +82,24 @@ RSpec.describe WordChainWalkStep, type: :model do
       it '散歩の開始文字から始まらない場合は無効であること' do
         next_step = FactoryBot.build(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'ごりら')
         expect(next_step).to be_invalid
+      end
+
+      it '開始文字が「う」の場合に「ゔ」で始まることばは有効であること' do
+        word_chain_walk = FactoryBot.build(:word_chain_walk, start_char: 'う')
+        next_step = FactoryBot.build(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'ゔぇるゔぇっと')
+        expect(next_step).to be_valid
+      end
+
+      it '開始文字が「か」の場合に「ゕ」で始まることばは有効であること' do
+        word_chain_walk = FactoryBot.build(:word_chain_walk, start_char: 'か')
+        next_step = FactoryBot.build(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'ゕゕお')
+        expect(next_step).to be_valid
+      end
+
+      it '開始文字が「け」の場合に「ゖ」で始まることばは有効であること' do
+        word_chain_walk = FactoryBot.build(:word_chain_walk, start_char: 'け')
+        next_step = FactoryBot.build(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'ゖいゖん')
+        expect(next_step).to be_valid
       end
     end
 
