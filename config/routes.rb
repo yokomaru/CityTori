@@ -27,6 +27,7 @@ Rails.application.routes.draw do
 
       scope module: :word_chain_walk_steps do
         resource :location, only: :destroy
+        resource :image, only: :show
       end
     end
   end
