@@ -211,7 +211,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
     end
   end
 
-  describe "DELETE /word_chain_walks/:word_chain_walk_id/word_chain_walk_steps/latest" do
+  describe "DELETE /word_chain_walks/:word_chain_walk_id/latest_step" do
     context "進行中の散歩に記録がある場合" do
       before do
         log_in(user)
@@ -222,7 +222,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
         FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: "ごりら")
 
         expect do
-          delete latest_word_chain_walk_word_chain_walk_steps_path(word_chain_walk)
+          delete word_chain_walk_latest_step_path(word_chain_walk)
         end.to change(WordChainWalkStep, :count).by(-1)
       end
 
@@ -230,7 +230,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
         old_step = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: "りんご")
         latest_step = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: "ごりら")
 
-        delete latest_word_chain_walk_word_chain_walk_steps_path(word_chain_walk)
+        delete word_chain_walk_latest_step_path(word_chain_walk)
 
         expect(WordChainWalkStep.exists?(old_step.id)).to be true
         expect(WordChainWalkStep.exists?(latest_step.id)).to be false
@@ -239,7 +239,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       it "削除後に散歩詳細画面へリダイレクトされること" do
         FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: "りんご")
 
-        delete latest_word_chain_walk_word_chain_walk_steps_path(word_chain_walk)
+        delete word_chain_walk_latest_step_path(word_chain_walk)
 
         expect(response).to redirect_to(word_chain_walk_path(word_chain_walk))
       end
@@ -250,7 +250,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
         log_in(user)
 
         expect do
-          delete latest_word_chain_walk_word_chain_walk_steps_path(word_chain_walk)
+          delete word_chain_walk_latest_step_path(word_chain_walk)
         end.not_to change(WordChainWalkStep, :count)
       end
     end
@@ -262,7 +262,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
         FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: other_word_chain_walk, word: "りんご")
 
         expect do
-          delete latest_word_chain_walk_word_chain_walk_steps_path(other_word_chain_walk)
+          delete word_chain_walk_latest_step_path(other_word_chain_walk)
         end.not_to change(WordChainWalkStep, :count)
       end
     end
@@ -276,7 +276,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
         word_chain_walk.update!(finished_at: Time.current)
 
         expect do
-          delete latest_word_chain_walk_word_chain_walk_steps_path(word_chain_walk)
+          delete word_chain_walk_latest_step_path(word_chain_walk)
         end.not_to change(WordChainWalkStep, :count)
       end
     end
