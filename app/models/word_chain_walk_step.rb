@@ -112,7 +112,7 @@ class WordChainWalkStep < ApplicationRecord
   end
 
   def save_with_completion
-    transaction do
+    word_chain_walk.with_lock do
       save!
       word_chain_walk.finish! if normalize_last_char == "ん"
       true
