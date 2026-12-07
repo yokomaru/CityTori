@@ -167,6 +167,20 @@ RSpec.describe 'WordChainWalks', type: :request do
       end
     end
 
+    context '他人の散歩の場合' do
+      it '散歩全体の地図が表示できない' do
+        user = FactoryBot.create(:user)
+        log_in(user)
+        word_chain_walk = FactoryBot.create(:word_chain_walk)
+        FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, latitude: 35.681236, longitude: 139.767125)
+        word_chain_walk.update!(finished_at: Time.current)
+
+        get word_chain_walk_map_path(word_chain_walk)
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
     context '位置情報の登録がない場合' do
       it '散歩全体の地図が表示できない' do
         user = FactoryBot.create(:user)
