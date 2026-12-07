@@ -60,6 +60,18 @@ RSpec.describe WordChainWalkStep, type: :model do
     expect(word_chain_walk_step.errors[:word]).to include('はひらがなとのばし棒(ー)で入力してください')
   end
 
+  it 'wordに「ゐ」が含まれる場合は無効であること' do
+    next_step = FactoryBot.build(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'りゐ')
+    expect(next_step).to be_invalid
+    expect(next_step.errors[:word]).to include('はひらがなとのばし棒(ー)で入力してください')
+  end
+
+  it 'wordに「ゑ」が含まれる場合は無効であること' do
+    next_step = FactoryBot.build(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'りゑ')
+    expect(next_step).to be_invalid
+    expect(next_step.errors[:word]).to include('はひらがなとのばし棒(ー)で入力してください')
+  end
+
   describe "しりとりがつながるかどうか" do
     context "1つ目の見つけたことば" do
       it '散歩の開始文字から始まる場合は有効であること' do
