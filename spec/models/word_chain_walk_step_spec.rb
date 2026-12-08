@@ -34,6 +34,29 @@ RSpec.describe WordChainWalkStep, type: :model do
     expect { word_chain_walk.destroy }.to change(described_class, :count).by(-1)
   end
 
+  it '最新の記録を削除した場合、1つ前の記録とtarget_charを取得できること' do
+    first_step = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'りんご')
+    second_step = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'ごりら')
+
+    expect(word_chain_walk.latest_step).to eq(second_step)
+
+    word_chain_walk.latest_step.destroy!
+
+    expect(word_chain_walk.latest_step).to eq(first_step)
+    expect(word_chain_walk.target_char).to eq('こ')
+  end
+
+  it '散歩の記録が0件になった場合、target_charが開始文字に戻ること' do
+    word_chain_walk_step = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'りんご')
+
+    expect(word_chain_walk.latest_step).to eq(word_chain_walk_step)
+
+    word_chain_walk.latest_step.destroy!
+
+    expect(word_chain_walk.latest_step).to be_nil
+    expect(word_chain_walk.target_char).to eq('り')
+  end
+
   it 'wordがなければ無効であること' do
     word_chain_walk_step = FactoryBot.build(:word_chain_walk_step, :with_image, word: nil)
     expect(word_chain_walk_step).to be_invalid
