@@ -7,6 +7,7 @@ class WordChainWalk < ApplicationRecord
 
   belongs_to :user
   has_many :word_chain_walk_steps, dependent: :destroy
+  has_one :latest_step, -> { order(id: :desc) }, class_name: "WordChainWalkStep", inverse_of: :word_chain_walk
 
   validates :start_char, presence: true
   validates :start_char, length: { is: 1 }
@@ -33,10 +34,6 @@ class WordChainWalk < ApplicationRecord
 
   def finished?
     finished_at.present?
-  end
-
-  def latest_step
-    word_chain_walk_steps.order(:id).last
   end
 
   def elapsed_seconds

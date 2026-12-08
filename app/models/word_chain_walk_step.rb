@@ -34,6 +34,9 @@ class WordChainWalkStep < ApplicationRecord
   validate :word_chain_walk_must_not_be_finished, on: :create
   validate :latitude_and_longitude_must_be_both_present_or_blank
 
+  after_create { word_chain_walk.reset_latest_step }
+  after_destroy { word_chain_walk.reset_latest_step }
+
   def normalize_first_char
     normalize_char(word[0])
   end
