@@ -21,9 +21,11 @@ Rails.application.configure do
     policy.object_src :none
     policy.base_uri :self
     policy.frame_ancestors :none
+    report_uri = Rails.application.credentials.dig(:sentry, :report_uri)
+    policy.report_uri report_uri if report_uri.present?
   end
 
   config.content_security_policy_nonce_generator = ->(_request) { SecureRandom.base64(16) }
   config.content_security_policy_nonce_directives = %w[script-src style-src]
-  config.content_security_policy_report_only = true
+  config.content_security_policy_report_only = false
 end
