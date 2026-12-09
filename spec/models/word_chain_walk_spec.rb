@@ -43,8 +43,26 @@ RSpec.describe WordChainWalk, type: :model do
     expect(word_chain_walk).to be_invalid
   end
 
+  it 'started_atを指定しない場合は現在時刻が設定されること' do
+    travel_to Time.zone.local(2026, 6, 2, 10, 0, 0) do
+      word_chain_walk = described_class.new
+
+      expect(word_chain_walk.started_at).to eq(Time.current)
+    end
+  end
+
+  it 'started_atを指定した場合は指定した日時が保持されること' do
+    started_at = Time.zone.local(2026, 6, 2, 10, 0, 0)
+    word_chain_walk = described_class.new(started_at: started_at)
+
+    expect(word_chain_walk.started_at).to eq(started_at)
+  end
+
   it 'started_atが空の時無効であること' do
-    word_chain_walk = FactoryBot.build(:word_chain_walk, started_at: nil)
+    user = FactoryBot.create(:user)
+    word_chain_walk = described_class.new(user: user, started_at: nil)
+
+    expect(word_chain_walk.started_at).to be_nil
     expect(word_chain_walk).to be_invalid
   end
 

@@ -8,6 +8,8 @@ class WordChainWalk < ApplicationRecord
   belongs_to :user
   has_many :word_chain_walk_steps, dependent: :destroy
 
+  attribute :started_at, :datetime, default: -> { Time.current }
+
   validates :start_char, presence: true
   validates :start_char, length: { is: 1 }
   validates :start_char, format: { with: /\A[#{ALLOW_START_CHARS.join}]\z/ }
@@ -20,7 +22,6 @@ class WordChainWalk < ApplicationRecord
   validate :must_have_only_one_active_word_chain_walk
 
   after_initialize :assign_random_start_char, if: :new_record?
-  after_initialize :assign_started_at, if: :new_record?
 
   scope :finished, -> { where.not(finished_at: nil) }
   scope :active, -> { where(finished_at: nil) }
@@ -67,13 +68,6 @@ class WordChainWalk < ApplicationRecord
 
     self.start_char = ALLOW_START_CHARS.sample
   end
-
-  def assign_started_at
-    return if started_at.present?
-
-    self.started_at = Time.current
-  end
-
 
   def finished_at_cannot_change_once_set
     return unless finished_at_changed? && finished_at_was.present?
