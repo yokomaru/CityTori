@@ -81,8 +81,6 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       end
 
       it '保存された添付元からメタデータ(Exif、GPS情報)が削除されていること' do
-        log_in(user)
-
         expect do
           post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
                params: {
@@ -103,9 +101,11 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
     end
 
     context "無効な記録を登録する場合" do
-      it '記録が追加されないこと' do
+      before do
         log_in(user)
+      end
 
+      it '記録が追加されないこと' do
         expect do
           post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
                params: invalid_step_params
@@ -113,8 +113,6 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       end
 
       it 'バリデーションエラー時はステータス422が返却されること' do
-        log_in(user)
-
         post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
              params: invalid_step_params
 
@@ -122,8 +120,6 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       end
 
       it '画像がない場合は422を返すこと' do
-        log_in(user)
-
         expect do
           post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
               params: {
@@ -138,8 +134,6 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       end
 
       it '加工前のサイズが上限を超える場合は加工せず422を返すこと' do
-        log_in(user)
-
         expect do
           post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
                params: {
@@ -158,7 +152,6 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       end
 
       it '画像加工に失敗した場合は422を返し、記録を保存しないこと' do
-        log_in(user)
         remover = instance_double(ImageMetadataRemover)
         allow(ImageMetadataRemover).to receive(:new).and_return(remover)
         allow(remover).to receive(:call).and_raise(Vips::Error)
