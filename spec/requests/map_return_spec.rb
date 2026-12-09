@@ -18,18 +18,18 @@ RSpec.describe "Map return navigation", type: :request do
   end
 
   it "returns map-origin details to the same selected record" do
-    get word_chain_walk_word_chain_walk_step_path(walk, step), params: { from: "map" }
+    get word_chain_walk_step_path(walk, step), params: { from: "map" }
     expect(back_href).to eq(word_chain_walk_map_path(walk, selected_step: step.id))
     get back_href
     page = Nokogiri::HTML(response.body)
     expect(page.at_css("[data-walk-map-selected-id-value]")["data-walk-map-selected-id-value"]).to eq(step.id.to_s)
     expect(page.at_css("#selected_walk_step h2").text.strip).to eq(step.word)
-    expect(page.at_css("#selected_walk_step a")["href"]).to eq(word_chain_walk_word_chain_walk_step_path(walk, step, from: "map"))
+    expect(page.at_css("#selected_walk_step a")["href"]).to eq(word_chain_walk_step_path(walk, step, from: "map"))
   end
 
   it "keeps the usual return destination for non-map visits and invalid origins" do
     [ nil, "https://example.com" ].each do |origin|
-      get word_chain_walk_word_chain_walk_step_path(walk, step), params: { from: origin }
+      get word_chain_walk_step_path(walk, step), params: { from: origin }
       expect(back_href).to eq(word_chain_walk_path(walk))
     end
   end
@@ -46,7 +46,7 @@ RSpec.describe "Map return navigation", type: :request do
   it "does not return to a map for an unfinished walk" do
     active_walk = FactoryBot.create(:word_chain_walk, user: user)
     active_step = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: active_walk)
-    get word_chain_walk_word_chain_walk_step_path(active_walk, active_step), params: { from: "map" }
+    get word_chain_walk_step_path(active_walk, active_step), params: { from: "map" }
     expect(back_href).to eq(word_chain_walk_path(active_walk))
   end
 end

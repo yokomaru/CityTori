@@ -1,6 +1,7 @@
 <div class="active-walk-photo-section">
   <%= form_with(
-    model: [word_chain_walk, word_chain_walk_step],
+    model: word_chain_walk_step,
+    url: word_chain_walk_steps_path(word_chain_walk),
     data: {
       controller: "modal previews geolocation form",
       modal_target: "form",

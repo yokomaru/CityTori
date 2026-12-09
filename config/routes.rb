@@ -23,7 +23,7 @@ Rails.application.routes.draw do
       resource :map, only: :show
       resource :latest_step, only: :destroy
     end
-    resources :word_chain_walk_steps, only: %i[create show edit update] do
+    resources :word_chain_walk_steps, as: :steps, only: %i[create show edit update] do
       scope module: :word_chain_walk_steps do
         resource :location, only: :destroy
         resource :image, only: :show

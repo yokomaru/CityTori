@@ -76,13 +76,13 @@ RSpec.describe 'Design review improvements', type: :system do
       click_link '1. き', exact: true
     end
     within '#selected_walk_step' do
-      expect(page).to have_link('き', href: word_chain_walk_word_chain_walk_step_path(walk, first, from: "map"))
+      expect(page).to have_link('き', href: word_chain_walk_step_path(walk, first, from: "map"))
     end
     within 'nav[aria-label="場所のある記録"]' do
       click_link '2. きく', exact: true
     end
     within '#selected_walk_step' do
-      expect(page).to have_link('きく', href: word_chain_walk_word_chain_walk_step_path(walk, last, from: "map"))
+      expect(page).to have_link('きく', href: word_chain_walk_step_path(walk, last, from: "map"))
     end
     expect(page).to have_css('#selected_walk_step:focus')
   end
