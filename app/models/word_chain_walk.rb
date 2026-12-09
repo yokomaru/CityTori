@@ -51,9 +51,10 @@ class WordChainWalk < ApplicationRecord
   end
 
   def target_char
-    return start_char if latest_step.nil?
+    step = latest_step
+    return start_char if step.nil?
 
-    latest_step.normalize_last_char
+    step.normalize_last_char
   end
 
   def allowed_start_chars
