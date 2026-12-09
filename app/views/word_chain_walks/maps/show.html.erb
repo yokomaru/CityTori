@@ -5,7 +5,7 @@
 
   <%= turbo_frame_tag "finished_walk_view" do %>
     <%= render "word_chain_walks/finished/tabs", word_chain_walk: @word_chain_walk, active_tab: :map %>
-    <%= render "word_chain_walks/finished/map", word_chain_walk_steps: @word_chain_walk_steps, locations: @locations, selected_step: @selected_step %>
+    <%= render "word_chain_walks/finished/map", word_chain_walk_steps: @word_chain_walk_steps, locations: walk_map_locations(@word_chain_walk, @word_chain_walk_steps), selected_step: @selected_step %>
   <% end %>
 
   <div class="mt-6 text-center">

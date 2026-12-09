@@ -13,7 +13,7 @@ RSpec.describe "Walk interaction checks", type: :system do
     step = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: walk,
                              latitude: 35.68, longitude: 139.76)
     walk.update!(finished_at: Time.current)
-    visit map_word_chain_walk_path(walk)
+    visit word_chain_walk_map_path(walk)
     find(".walk-map-record[data-step-id='#{step.id}']").click
     within "#selected_walk_step" do
       expect(page).to have_css("h2", text: step.word)

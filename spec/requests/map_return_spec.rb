@@ -19,7 +19,7 @@ RSpec.describe "Map return navigation", type: :request do
 
   it "returns map-origin details to the same selected record" do
     get word_chain_walk_word_chain_walk_step_path(walk, step), params: { from: "map" }
-    expect(back_href).to eq(map_word_chain_walk_path(walk, selected_step: step.id))
+    expect(back_href).to eq(word_chain_walk_map_path(walk, selected_step: step.id))
     get back_href
     page = Nokogiri::HTML(response.body)
     expect(page.at_css("[data-walk-map-selected-id-value]")["data-walk-map-selected-id-value"]).to eq(step.id.to_s)
@@ -37,7 +37,7 @@ RSpec.describe "Map return navigation", type: :request do
   it "does not display another walk's record or an invalid selection" do
     other = FactoryBot.create(:word_chain_walk_step, :with_image)
     [ other.id.to_s, "missing" ].each do |id|
-      get map_word_chain_walk_path(walk), params: { selected_step: id }
+      get word_chain_walk_map_path(walk), params: { selected_step: id }
       expect(response).to have_http_status(:ok)
       expect(Nokogiri::HTML(response.body).css("#selected_walk_step .walk-record-card")).to be_empty
     end

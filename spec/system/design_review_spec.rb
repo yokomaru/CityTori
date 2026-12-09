@@ -69,7 +69,7 @@ RSpec.describe 'Design review improvements', type: :system do
     first = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: walk, word: 'き', latitude: 35.68, longitude: 139.76)
     last = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: walk, word: 'きく', latitude: 35.68, longitude: 139.76)
     walk.finish
-    visit map_word_chain_walk_path(walk)
+    visit word_chain_walk_map_path(walk)
     expect(page).to have_css('a[aria-label="1. きの記録を見る"]')
     expect(page).to have_css('a[aria-label="2. きくの記録を見る"]')
     within 'nav[aria-label="場所のある記録"]' do
