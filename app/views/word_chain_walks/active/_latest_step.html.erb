@@ -48,7 +48,7 @@
     </article>
     <div class="active-walk-latest-actions">
       <%= button_to "取り消す",
-                    latest_word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
+                    word_chain_walk_latest_step_path(word_chain_walk),
                     method: :delete,
                     class: "active-walk-latest-cancel",
                     data: { turbo_confirm: "記録したことばを取り消しますか？" } %>

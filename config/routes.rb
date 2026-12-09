@@ -21,10 +21,9 @@ Rails.application.routes.draw do
     scope module: :word_chain_walks do
       resource :completion, only: %i[show update]
       resource :map, only: :show
+      resource :latest_step, only: :destroy
     end
     resources :word_chain_walk_steps, only: %i[create show edit update] do
-      delete "latest", on: :collection, action: :destroy_latest
-
       scope module: :word_chain_walk_steps do
         resource :location, only: :destroy
         resource :image, only: :show
