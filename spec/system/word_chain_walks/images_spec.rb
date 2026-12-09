@@ -3,13 +3,13 @@ require 'rails_helper'
 RSpec.describe 'Images', type: :system do
   before do
     driven_by(:selenium_chrome_headless)
+    log_in(user)
   end
 
   let(:user) { FactoryBot.create(:user) }
   let(:word_chain_walk) { FactoryBot.create(:word_chain_walk, user: user, start_char: 'り') }
 
   scenario '画像を選択するとプレビューが表示されること' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     expect(page).to have_css(
@@ -35,7 +35,6 @@ RSpec.describe 'Images', type: :system do
   end
 
   scenario '10MBを超える画像を選択するとプレビューが表示されないこと' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     expect(page).to have_css(
@@ -65,7 +64,6 @@ RSpec.describe 'Images', type: :system do
   end
 
   scenario 'PNG、JPEG以外のファイルを選択するとプレビューが表示されないこと' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     expect(page).to have_css(
@@ -95,7 +93,6 @@ RSpec.describe 'Images', type: :system do
   end
 
   scenario 'フロント側で圧縮された画像が登録されていること' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     begin

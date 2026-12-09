@@ -4,12 +4,7 @@ RSpec.describe "Semantic page structure", type: :request do
   let(:user) { FactoryBot.create(:user) }
 
   before do
-    OmniAuth.config.test_mode = true
-    OmniAuth.config.mock_auth[:google_oauth2] = OmniAuth::AuthHash.new(
-      provider: user.provider, uid: user.uid,
-      info: { email: user.email, name: user.name }
-    )
-    get "/auth/google_oauth2/callback"
+    log_in(user)
   end
 
   def document

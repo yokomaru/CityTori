@@ -55,9 +55,11 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
 
   describe 'POST /word_chain_walks/:word_chain_walk_id/word_chain_walk_steps' do
     context '有効な記録を登録する場合' do
-      it '自分の散歩にStepを追加できること' do
+      before do
         log_in(user)
+      end
 
+      it '自分の散歩にStepを追加できること' do
         expect do
           post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
                params: valid_step_params
@@ -65,8 +67,6 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       end
 
       it 'Step追加後に散歩詳細へリダイレクトされること' do
-        log_in(user)
-
         post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
              params: valid_step_params
 
@@ -75,9 +75,11 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
     end
 
     context "無効な記録を登録する場合" do
-      it '記録が追加されないこと' do
+      before do
         log_in(user)
+      end
 
+      it '記録が追加されないこと' do
         expect do
           post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
                params: invalid_step_params
@@ -85,8 +87,6 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       end
 
       it 'バリデーションエラー時はステータス422が返却されること' do
-        log_in(user)
-
         post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
              params: invalid_step_params
 
@@ -95,9 +95,11 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
     end
 
     context "他人の散歩の場合" do
-      it '記録を追加できないこと' do
+      before do
         log_in(user)
+      end
 
+      it '記録を追加できないこと' do
         expect do
           post word_chain_walk_word_chain_walk_steps_path(other_word_chain_walk),
               params: valid_step_params
@@ -105,8 +107,6 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       end
 
       it '記録を追加しようとした場合は404になること' do
-        log_in(user)
-
         post word_chain_walk_word_chain_walk_steps_path(other_word_chain_walk),
             params: valid_step_params
 
@@ -213,9 +213,11 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
 
   describe "DELETE /word_chain_walks/:word_chain_walk_id/word_chain_walk_steps/latest" do
     context "進行中の散歩に記録がある場合" do
-      it "直前の記録を削除できること" do
+      before do
         log_in(user)
+      end
 
+      it "直前の記録を削除できること" do
         FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: "りんご")
         FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: "ごりら")
 
@@ -225,8 +227,6 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       end
 
       it "直前の記録だけが削除されること" do
-        log_in(user)
-
         old_step = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: "りんご")
         latest_step = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: "ごりら")
 
@@ -237,8 +237,6 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       end
 
       it "削除後に散歩詳細画面へリダイレクトされること" do
-        log_in(user)
-
         FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: "りんご")
 
         delete latest_word_chain_walk_word_chain_walk_steps_path(word_chain_walk)

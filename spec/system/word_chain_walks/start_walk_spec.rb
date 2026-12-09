@@ -3,13 +3,12 @@ require 'rails_helper'
 RSpec.describe 'StartWalk', type: :system do
   before do
     driven_by(:selenium_chrome_headless)
+    log_in(user)
   end
 
   let(:user) { FactoryBot.create(:user) }
 
   scenario '位置情報を取得できた場合は散歩を開始できる' do
-    log_in(user)
-
     visit root_path
 
     begin
@@ -30,8 +29,6 @@ RSpec.describe 'StartWalk', type: :system do
   end
 
   scenario '位置情報を取得できなかった場合でも散歩を開始できる' do
-    log_in(user)
-
     visit root_path
 
     begin

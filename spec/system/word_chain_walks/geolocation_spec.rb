@@ -1,13 +1,15 @@
 require 'rails_helper'
 
 RSpec.describe 'Geolocation', type: :system do
-  before { driven_by(:selenium_chrome_headless) }
+  before do
+    driven_by(:selenium_chrome_headless)
+    log_in(user)
+  end
 
   let(:user) { FactoryBot.create(:user) }
   let(:word_chain_walk) { FactoryBot.create(:word_chain_walk, user: user, start_char: 'り') }
 
   scenario '待機期限後は登録ボタンが有効になり、遅れて取得に成功しても座標や失敗表示が変わらないこと' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     page.execute_script <<~JS
@@ -35,7 +37,6 @@ RSpec.describe 'Geolocation', type: :system do
   end
 
   scenario 'キャンセル後に届いた位置情報は反映されない' do
-    log_in(user)
     visit word_chain_walk_path(word_chain_walk)
 
     page.execute_script <<~JS
