@@ -1,10 +1,10 @@
 module ApplicationHelper
   def default_meta_tags
     {
-      site: "Citytori",
+      site: "CityTori",
       reverse: true,
       separator: " | ",
-      description: "Citytoriは街で見つけたものからしりとりをつなぎ、写真とことばを記録して振り返る散歩サービスです。",
+      description: "CityToriは街で見つけたものからしりとりをつなぎ、写真とことばを記録して振り返る散歩サービスです。",
       canonical: "#{request.base_url}#{request.path}",
       icon: [
         { href: image_url("favicon.ico"), type: "image/x-icon", sizes: "any" },
