@@ -11,7 +11,7 @@ RSpec.describe "Users", type: :request do
 
       expect do
         expect do
-          delete withdraw_user_path
+          delete user_path
         end.to change(User, :count).by(-1)
       end.to change(WordChainWalk, :count).by(-1)
 

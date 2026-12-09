@@ -66,13 +66,13 @@ RSpec.describe "Sessions", type: :request do
     end
   end
 
-  describe "POST /logout" do
+  describe "DELETE /session" do
     it "ログアウトする" do
       get "/auth/google_oauth2/callback"
 
       expect(session[:user_id]).to be_present
 
-      post "/logout"
+      delete session_path
 
       expect(session[:user_id]).to be_nil
       expect(response).to redirect_to(root_path)
