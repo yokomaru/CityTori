@@ -12,8 +12,11 @@ class WordChainWalkStepsController < ApplicationController
   end
 
   def create
-    uploaded_image = word_chain_walk_step_params[:image]
-    @word_chain_walk_step = @word_chain_walk.word_chain_walk_steps.build(word_chain_walk_step_params)
+    step_params = word_chain_walk_step_params
+    uploaded_image = step_params.delete(:image)
+
+    @word_chain_walk_step = @word_chain_walk.word_chain_walk_steps.build(step_params)
+    @word_chain_walk_step.image = uploaded_image if uploaded_image.respond_to?(:tempfile)
 
     if @word_chain_walk_step.save_with_image(uploaded_image)
       if @word_chain_walk_step.normalize_last_char == "ん"

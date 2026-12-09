@@ -133,6 +133,15 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
         expect(response).to have_http_status(:unprocessable_content)
       end
 
+      it '画像に文字列を指定した場合は422を返して記録を保存しないこと' do
+        expect do
+          post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
+               params: { word_chain_walk_step: { word: 'りんご', image: '文字列' } }
+        end.not_to change(WordChainWalkStep, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+
       it '加工前のサイズが上限を超える場合は加工せず422を返すこと' do
         expect do
           post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
