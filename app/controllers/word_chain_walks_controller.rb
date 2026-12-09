@@ -28,6 +28,7 @@ class WordChainWalksController < ApplicationController
     if @word_chain_walk.save
       redirect_to @word_chain_walk, notice: "しりとり散歩を始めました。"
     else
+      current_user.reset_active_word_chain_walk
       @word_chain_walks = current_user.word_chain_walks.includes(word_chain_walk_steps: { image_attachment: :blob }).order(id: :desc)
       render :index, status: :unprocessable_entity
     end
