@@ -77,7 +77,7 @@ main:has(.landing-page) {
 
 .landing-top-logo {
   display: block;
-  width: min(65%, 280px);
+  width: min(80%, 360px);
   height: auto;
   margin: 0 auto 24px;
 }
@@ -643,6 +643,11 @@ main:has(.home-page) {
 .home-recent-grid > li,
 .home-recent-grid > li > article {
   display: flex;
+  min-width: 0;
+}
+
+.home-recent-grid > li > article {
+  width: 100%;
 }
 
 .home-more-link {
@@ -1345,6 +1350,19 @@ main:has(.walk-step-detail-page) {
   background: #fff;
 }
 
+.walk-step-detail-photo {
+  width: auto;
+  max-width: 100%;
+  max-height: min(35svh, 480px);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .walk-step-detail-photo {
+    max-height: min(50svh, 480px);
+  }
+}
+
 .walk-step-detail-heading {
   display: grid;
   gap: 8px;
@@ -1696,13 +1714,13 @@ main:has(.walk-step-detail-page) {
 
 .walk-summary-overview {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   gap: 12px 20px;
+  text-align: center;
 }
 
 .walk-summary-heading {
-  flex: 1 1 240px;
   margin: 0;
 }
 
