@@ -1,86 +1,69 @@
-<img src="app/assets/images/top-logo.png" alt="logo" width="600">
+<img src="app/assets/images/top-logo.png" alt="CityTori" width="600">
 
-CityToriは、街で見つけたものでしりとりをしながら歩き、しりとり形式で言葉をつないでいくゲーム形式の移動ログサービスです。
+## サービス概要
 
-ランダムで提示された最初の文字をもとに、街にある看板や草花、ものを撮影し、その名前をひらがなで入力して次の文字につなげます。
-写真から文字を自動認識するサービスではありません。
+CityToriは、街で見つけたものを写真に撮り、しりとりをしながら街歩きを楽しむサービスです。
 
-いつもの散歩や移動に「ことばを探す」という遊びを加えることで、普段なら見過ごしていたものに目を向けるきっかけをつくります。
+散歩を始めると、最初の文字がランダムに決まります。
+その文字から始まるものを街で探し、写真とひらがなのことばで記録します。
+記録したことばの最後の文字をもとに、次に探す文字が決まります。
+
+散歩のあとは、写真とことばをタイムラインで振り返ったり、見つけた場所を地図で確認したりできます。
 
 写真を撮りながら遊ぶため、スマートフォンでの利用をおすすめします。
-記録した散歩はPCからも閲覧できます。
+散歩の記録はPCからも閲覧できます。
 
 ## サービスURL
 
-https://citytori.com
+[https://citytori.com](https://citytori.com)
 
-## スクリーンショット
-### トップページ
-<img width="500" alt="トップページ" src="docs/screenshots/2026-11-05/logout-top-page.jpg" />
+## 使い方と主な機能
 
-### 散歩中の表示
-<img width="500" alt="散歩中の表示" src="docs/screenshots/2026-11-05/walk-in-progress.png" />
+### 散歩を始める
 
-### 登録フォーム
-<img width="500" alt="登録フォーム" src="docs/screenshots/2026-11-05/step-form.png" />
+Googleアカウントでログインして散歩を始めると、画面に次に探す文字が表示されます。
 
-### 散歩完了
-<img width="500" alt="散歩完了" src="docs/screenshots/2026-11-05/walk-completed.png" />
+<img width="500" alt="次に探す文字を表示した散歩中の画面" src="docs/screenshots/2026-11-05/walk-in-progress.png">
 
-### 散歩の記録一覧表示（タイムライン形式）
-<img width="500" alt="散歩の記録一覧表示（タイムライン形式）" src="docs/screenshots/2026-11-05/walk-timeline.png" />
+### 写真とことばを記録する
 
-### 散歩の記録一覧表示（地図）
-<img width="500" alt="散歩の記録一覧表示（地図）" src="docs/screenshots/2026-11-05/walk-map.png" />
+見つけたものの名前や、看板・張り紙に書かれたことばをひらがなで入力します。メモは記録したあとでも追加・編集できます。
+位置情報は記録ごとに残すかどうかを選べます。保存したあとでも、写真やことばを残したまま位置情報だけを削除できます。
 
-### 散歩の記録詳細表示
-<img width="500" alt="散歩の記録詳細表示" src="docs/screenshots/2026-11-05/step-detail.png" />
+<img width="500" alt="写真・ことば・メモを入力する記録フォーム" src="docs/screenshots/2026-11-05/step-form.png">
 
-## 使い方
-1. Googleアカウントでログインして、しりとり散歩を始めます。
-2. 表示された文字から始まるものを街で探し、写真とひらがなのことばを記録します。メモも残せます。
-3. 次の文字でしりとりを続け、散歩のあとに写真やことばを振り返ることができます。
+### 散歩を振り返る
 
-例えば、花を撮って「はな」と記録すると、次に探す文字は「な」になります。
+散歩は好きなタイミングで終了できます。「ん」で終わることばを記録した場合も終了します。地図には、位置情報を残した記録が表示されます。
 
-散歩は好きなタイミング、または「ん」で終わることばの記録で終了します。
-
-ブラウザで位置情報の利用を許可すると、取得できた場所も記録し、地図で振り返れます。位置情報なしでも利用できます。
+<img width="360" alt="散歩の記録を時系列で見るタイムライン" src="docs/screenshots/2026-11-05/walk-timeline.png">
+<img width="360" alt="散歩中に記録した場所を示す地図" src="docs/screenshots/2026-11-05/walk-map.png">
 
 詳しくは[遊び方](https://citytori.com/how-to-play)をご覧ください。
-
-## 主な機能
-
-| 機能 | 内容 |
-| --- | --- |
-| しりとり散歩 | ランダムな文字から開始し、記録したことばに応じて次の文字を表示 |
-| 写真・ことばの記録 | 街で見つけたものを撮影し、ひらがなで名前を記録 |
-| メモ | 気づいたことを記録し、あとから追加・編集 |
-| 散歩の振り返り | 過去の散歩の写真・ことば・メモを閲覧 |
-| 地図 | 位置情報を記録した場所を地図で表示 |
 
 ## 使用技術
 
 | 分類 | 技術 |
 | --- | --- |
-| バックエンド | Ruby 4.0.10、Ruby on Rails 8.1.4 |
-| フロントエンド | Hotwire（Turbo / Stimulus）、Tailwind CSS 4.3.1 |
+| バックエンド | Ruby 4.0.10、Ruby on Rails 8.1.4.1 |
+| フロントエンド | Hotwire（Turbo / Stimulus）、Tailwind CSS 4.3.3 |
 | データベース | PostgreSQL 18 |
 | 認証 | Google OAuth 2.0（OmniAuth） |
-| 画像管理・保存 | Active Storage、libvips、Cloudflare R2 |
-| 地図 | Leaflet |
-| インフラ・デプロイ | さくらのVPS、Kamal |
-| CI/CD | GitHub Actions |
-| テスト | RSpec、Capybara、Selenium |
-| Lint・フォーマット | RuboCop、ESLint、Prettier、Herb Linter |
+| 画像圧縮・管理・保存 | Compressor.js、Active Storage、libvips、Cloudflare R2 |
+| 位置情報・地図 | Geolocation API、Leaflet、OpenStreetMap |
+| バックグラウンドジョブ | Solid Queue |
+| インフラ・デプロイ | さくらのVPS、Docker、Kamal |
+| CI/CD・エラー監視 | GitHub Actions、Sentry |
+| テスト | RSpec、Capybara、Selenium WebDriver |
+| Lint・フォーマット | RuboCop、ESLint、Prettier、Herb Linter、Herb Formatter |
 
 ## 環境構築
 
 ### 前提条件
 
-Ruby（[.ruby-version](.ruby-version)参照）、Bundler、PostgreSQL 18、libvips、Node.js・npmが必要です。
+Ruby（[.ruby-version](.ruby-version)参照）、Bundler、PostgreSQL 18、libvips、Node.js（[.nvmrc](.nvmrc)参照）・npmが必要です。
 
-PostgreSQLを起動し、開発用とテスト用DBを作成できるロールを用意してください。
+PostgreSQLは、既定ではOSのユーザー名で接続します。PostgreSQLを起動し、同名のロールで開発用・テスト用のデータベースを作成できるようにしてください。
 
 ### 1. リポジトリの取得
 
@@ -91,9 +74,12 @@ bundle install
 npm ci
 ```
 
+RSpecのみ実行する場合は、Google OAuthの設定と開発サーバーの起動を省略して「[テスト](#テスト)」に進めます。
+
 ### 2. 開発用credentialsの準備
 
 Googleログインの認証情報はRails credentialsで管理しています。
+開発環境では写真をローカルに保存します。Cloudflare R2とSentryの認証情報の設定は不要です。
 
 `bin/setup`を実行する前に、以下の開発環境用ファイルを準備してください。
 
@@ -146,7 +132,8 @@ bin/dev
 ```
 
 ## テスト
-初回はDBとCSSを準備します。
+
+システムテストではChromeを使用します。初回はDBとCSSを準備します。
 
 ```sh
 RAILS_ENV=test bin/rails db:prepare

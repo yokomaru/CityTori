@@ -11,7 +11,7 @@ RSpec.describe ApplicationHelper, type: :helper do
       tags = helper.default_meta_tags
 
       expect(tags).to include(
-        site: "Citytori",
+        site: "CityTori",
         reverse: true,
         separator: " | ",
         canonical: "https://example.com/"

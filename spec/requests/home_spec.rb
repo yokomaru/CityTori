@@ -14,7 +14,7 @@ RSpec.describe "Home", type: :request do
       get how_to_play_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Citytoriの遊び方")
+      expect(response.body).to include("CityToriの遊び方")
       expect(response.body).to include("ホームからGoogleアカウントでログインして、散歩を始められます。")
     end
 
@@ -43,7 +43,7 @@ RSpec.describe "Home", type: :request do
       it "初回ホームでは遊び方と上下の開始ボタンを表示する" do
         get root_path
         page = Nokogiri::HTML(response.body)
-        expect(page.at_css(".home-how-to-play").text).to include("Citytoriの遊び方", "写真とことばを記録する")
+        expect(page.at_css(".home-how-to-play").text).to include("CityToriの遊び方", "写真とことばを記録する")
         expect(page.css("button[data-action='walk-start#open']").size).to eq(2)
         expect(page.css("dialog[data-walk-start-target='modal']").size).to eq(1)
         expect(page.css("[data-controller='walk-start']").size).to eq(1)

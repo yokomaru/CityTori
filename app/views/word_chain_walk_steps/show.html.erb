@@ -3,7 +3,7 @@
     <%= render "word_chain_walks/finished/map_card", word_chain_walk_step: @word_chain_walk_step %>
   <% end %>
 <% else %>
-  <% set_meta_tags title: "記録の詳細", description: "Citytoriで記録した「#{@word_chain_walk_step.word}」の写真、メモ、位置情報を確認できます。", noindex: true %> <%# herb:disable erb-no-unused-expressions %>
+  <% set_meta_tags title: "記録の詳細", description: "CityToriで記録した「#{@word_chain_walk_step.word}」の写真、メモ、位置情報を確認できます。", noindex: true %> <%# herb:disable erb-no-unused-expressions %>
   <div class="walk-step-detail-page">
     <article class="walk-step-detail-sheet">
       <div class="walk-step-detail-heading">
@@ -99,7 +99,6 @@
             </div>
           </section>
         <% end %>
-
       </div>
     </article>
   </div>

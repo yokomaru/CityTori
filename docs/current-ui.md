@@ -2,7 +2,7 @@
 
 ## このドキュメントについて
 
-- Citytoriに現在存在する画面、状態、主要なUIを把握するための一覧です
+- CityToriに現在存在する画面、状態、主要なUIを把握するための一覧です
 - 実装を確認した時点の内容であり、画面や導線を変更した場合は更新します
 - プロダクトの方向性は `docs/product-direction.md`、デザインの方向性は `docs/design-direction.md` を参照してください
 
@@ -23,7 +23,7 @@
 | --- | --- |
 | 未ログインのトップ | `GET /` |
 | ログイン済みホーム | `GET /` |
-| Citytoriの遊び方 | `GET /how-to-play` |
+| CityToriの遊び方 | `GET /how-to-play` |
 | 散歩一覧 | `GET /word_chain_walks` |
 | 散歩中画面 | `GET /word_chain_walks/:id` |
 | 散歩完了後のタイムライン | `GET /word_chain_walks/:id` |
@@ -49,7 +49,7 @@
   - 3ステップの下から、詳細な遊び方ページへ移動できる
   - 画面の説明やコピーはHTMLテキストとして表示し、キービジュアルには長い説明文を焼き込まない
 
-### Citytoriの遊び方
+### CityToriの遊び方
 
 - **route**: `GET /how-to-play`
 - **主なview / partial**: `home/how_to_play.html.erb`

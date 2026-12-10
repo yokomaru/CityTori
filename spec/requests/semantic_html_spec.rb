@@ -22,7 +22,7 @@ RSpec.describe "Semantic page structure", type: :request do
   it "uses one main landmark and a nested heading hierarchy on the first home" do
     get root_path
     expect_page_landmarks
-    expect(document.at_css(".home-how-to-play h2").text).to eq("Citytoriの遊び方")
+    expect(document.at_css(".home-how-to-play h2").text).to eq("CityToriの遊び方")
     expect(document.css(".how-to-step h3").size).to eq(3)
     expect(document.at_css("#location-information-heading").name).to eq("h3")
 
