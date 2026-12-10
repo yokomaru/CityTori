@@ -1,78 +1,67 @@
 <img src="app/assets/images/top-logo.png" alt="CityTori" width="600">
 
-CityToriは、街で見つけたものを写真に撮り、しりとりをしながら散歩を楽しむサービスです。
+## サービス概要
 
-「り」から始まるものは何だろう？　そう思って辺りを見回すと、いつも通る道でも、普段は見過ごしていたものが目に入ります。いつもの散歩やちょっとした移動のときにも、そんな街歩きの楽しさを味わってもらいたいと思い、CityToriを作りました。
+CityToriは、街で見つけたものを写真に撮り、しりとりをしながら街歩きを楽しむサービスです。
+
+散歩を始めると、最初の文字がランダムに決まります。
+その文字から始まるものを街で探し、写真とひらがなのことばで記録します。
+記録したことばの最後の文字をもとに、次に探す文字が決まります。
+
+散歩のあとは、写真とことばをタイムラインで振り返ったり、見つけた場所を地図で確認したりできます。
+
+写真を撮りながら遊ぶため、スマートフォンでの利用をおすすめします。
+散歩の記録はPCからも閲覧できます。
 
 ## サービスURL
 
-https://citytori.com
+[https://citytori.com](https://citytori.com)
 
-## スクリーンショット
-### トップページ
-<img width="500" alt="トップページ" src="docs/screenshots/2026-11-05/logout-top-page.jpg" />
+## 使い方と主な機能
 
-### 散歩中の表示
-<img width="500" alt="散歩中の表示" src="docs/screenshots/2026-11-05/walk-in-progress.png" />
+### 散歩を始める
 
-### 登録フォーム
-<img width="500" alt="登録フォーム" src="docs/screenshots/2026-11-05/step-form.png" />
+Googleアカウントでログインして散歩を始めると、画面に次に探す文字が表示されます。
 
-### 散歩完了
-<img width="500" alt="散歩完了" src="docs/screenshots/2026-11-05/walk-completed.png" />
+<img width="500" alt="次に探す文字を表示した散歩中の画面" src="docs/screenshots/2026-11-05/walk-in-progress.png">
 
-### 散歩の記録一覧表示（タイムライン形式）
-<img width="500" alt="散歩の記録一覧表示（タイムライン形式）" src="docs/screenshots/2026-11-05/walk-timeline.png" />
+### 写真とことばを記録する
 
-### 散歩の記録一覧表示（地図）
-<img width="500" alt="散歩の記録一覧表示（地図）" src="docs/screenshots/2026-11-05/walk-map.png" />
+見つけたものの名前や、看板・張り紙に書かれたことばをひらがなで入力します。メモは記録したあとでも追加・編集できます。
+位置情報は記録ごとに残すかどうかを選べます。保存したあとでも、写真やことばを残したまま位置情報だけを削除できます。
 
-### 散歩の記録詳細表示
-<img width="500" alt="散歩の記録詳細表示" src="docs/screenshots/2026-11-05/step-detail.png" />
+<img width="500" alt="写真・ことば・メモを入力する記録フォーム" src="docs/screenshots/2026-11-05/step-form.png">
 
-## 使い方
+### 散歩を振り返る
 
-1. Googleアカウントでログインし、しりとり散歩を始めます。
-2. 最初の文字がランダムに決まります。その文字から始まるものを街で探します。
-3. 見つけたものを撮影し、名前や看板に書かれたことばをひらがなで入力します。メモや位置情報も一緒に残せます。
-4. 記録したことばの最後の文字から、次のものを探します。「はな」を記録したら、次は「な」です。
-5. 散歩は好きなタイミングで終えられます。「ん」で終わることばを記録すると、その場で終了します。
-6. 散歩のあとは、写真とことばをタイムラインで振り返れます。位置情報を残した記録は地図でも見られます。
+散歩は好きなタイミングで終了できます。「ん」で終わることばを記録した場合も終了します。地図には、位置情報を残した記録が表示されます。
 
-写真を撮りながら遊ぶため、スマートフォンでの利用をおすすめします。散歩の記録はPCでも見られます。
+<img width="360" alt="散歩の記録を時系列で見るタイムライン" src="docs/screenshots/2026-11-05/walk-timeline.png">
+<img width="360" alt="散歩中に記録した場所を示す地図" src="docs/screenshots/2026-11-05/walk-map.png">
 
 詳しくは[遊び方](https://citytori.com/how-to-play)をご覧ください。
-
-## 主な機能
-
-| 機能 | 内容 |
-| --- | --- |
-| しりとり散歩 | ランダムな文字から開始し、記録したことばに応じて次の文字を表示 |
-| 写真・ことばの記録 | 街で見つけたものを撮影し、ひらがなで名前を記録 |
-| メモ | 気づいたことを記録し、あとから追加・編集 |
-| 散歩の振り返り | 過去の散歩の写真・ことば・メモを閲覧 |
-| 地図 | 位置情報を記録した場所を地図で表示 |
 
 ## 使用技術
 
 | 分類 | 技術 |
 | --- | --- |
-| バックエンド | Ruby 4.0.10、Ruby on Rails 8.1.4 |
-| フロントエンド | Hotwire（Turbo / Stimulus）、Tailwind CSS 4.3.1 |
+| バックエンド | Ruby 4.0.10、Ruby on Rails 8.1.4.1 |
+| フロントエンド | Hotwire（Turbo / Stimulus）、Tailwind CSS 4.3.3 |
 | データベース | PostgreSQL 18 |
 | 認証 | Google OAuth 2.0（OmniAuth） |
-| 画像管理・保存 | Active Storage、libvips、Cloudflare R2 |
-| 地図 | Leaflet |
-| インフラ・デプロイ | さくらのVPS、Kamal |
-| CI/CD | GitHub Actions |
-| テスト | RSpec、Capybara、Selenium |
-| Lint・フォーマット | RuboCop、ESLint、Prettier、Herb Linter |
+| 画像圧縮・管理・保存 | Compressor.js、Active Storage、libvips、Cloudflare R2 |
+| 位置情報・地図 | Geolocation API、Leaflet、OpenStreetMap |
+| バックグラウンドジョブ | Solid Queue |
+| インフラ・デプロイ | さくらのVPS、Docker、Kamal |
+| CI/CD・エラー監視 | GitHub Actions、Sentry |
+| テスト | RSpec、Capybara、Selenium WebDriver |
+| Lint・フォーマット | RuboCop、ESLint、Prettier、Herb Linter、Herb Formatter |
 
 ## 環境構築
 
 ### 前提条件
 
-Ruby（[.ruby-version](.ruby-version)参照）、Bundler、PostgreSQL 18、libvips、Node.js・npmが必要です。
+Ruby（[.ruby-version](.ruby-version)参照）、Bundler、PostgreSQL 18、libvips、Node.js（[.nvmrc](.nvmrc)参照）・npmが必要です。
 
 PostgreSQLは、既定ではOSのユーザー名で接続します。PostgreSQLを起動し、同名のロールで開発用・テスト用のデータベースを作成できるようにしてください。
 
@@ -144,7 +133,7 @@ bin/dev
 
 ## テスト
 
-初回はDBとCSSを準備します。
+システムテストではChromeを使用します。初回はDBとCSSを準備します。
 
 ```sh
 RAILS_ENV=test bin/rails db:prepare
