@@ -1,6 +1,7 @@
 <div id="latest_step">
-  <% if word_chain_walk.latest_step.present? %>
-    <% latest_step = word_chain_walk.latest_step %>
+  <% latest_step = word_chain_walk.latest_step %>
+
+  <% if latest_step.present? %>
     <article
       class="
         active-walk-latest-card walk-record-card flex min-w-0 items-start

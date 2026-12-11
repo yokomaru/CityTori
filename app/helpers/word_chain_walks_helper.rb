@@ -1,4 +1,8 @@
 module WordChainWalksHelper
+  def latest_step_from(steps)
+    steps.max_by(&:id)
+  end
+
   def formatted_elapsed_time(seconds)
     minutes = [ seconds.to_i, 0 ].max / 60
     return "1分未満" if minutes.zero?

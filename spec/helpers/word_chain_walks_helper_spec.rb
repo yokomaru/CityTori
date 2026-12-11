@@ -1,6 +1,19 @@
 require 'rails_helper'
 
 RSpec.describe WordChainWalksHelper, type: :helper do
+  describe '#latest_step_from' do
+    it 'idが最大の記録を返すこと' do
+      first_step = FactoryBot.build_stubbed(:word_chain_walk_step, id: 1)
+      latest_step = FactoryBot.build_stubbed(:word_chain_walk_step, id: 2)
+
+      expect(helper.latest_step_from([ latest_step, first_step ])).to eq(latest_step)
+    end
+
+    it '記録がない場合はnilを返すこと' do
+      expect(helper.latest_step_from([])).to be_nil
+    end
+  end
+
   describe '#formatted_elapsed_time' do
     it '所要時間を分単位で読みやすく表示すること' do
       expect(helper.formatted_elapsed_time(5400)).to eq('1時間 30分')

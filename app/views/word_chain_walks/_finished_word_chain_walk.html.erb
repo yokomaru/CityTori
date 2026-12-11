@@ -1,4 +1,4 @@
-<% latest_step = word_chain_walk.word_chain_walk_steps.max_by(&:id) %>
+<% latest_step = latest_step_from(word_chain_walk.word_chain_walk_steps) %>
 
 <article
   id="<%= dom_id word_chain_walk %>"
