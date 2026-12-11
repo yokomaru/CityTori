@@ -31,6 +31,19 @@ RSpec.describe User, type: :model do
     expect(user).to be_invalid
   end
 
+  describe '#active_word_chain_walk' do
+    let(:user) { FactoryBot.create(:user) }
+
+    it '進行中の散歩を返すこと' do
+      active_walk = FactoryBot.create(:word_chain_walk, user: user)
+      expect(active_walk).to eq(user.active_word_chain_walk)
+    end
+
+    it '進行中の散歩がない場合はnilを返すこと' do
+      expect(user.active_word_chain_walk).to be_nil
+    end
+  end
+
   describe '.find_or_create_from_omniauth!' do
     let(:auth) do
       OmniAuth::AuthHash.new(
