@@ -46,21 +46,6 @@
           <% end %>
         </ul>
       </section>
-    <% elsif active_word_chain_walks.empty? %>
-      <section
-        class="walk-index-empty"
-        aria-labelledby="finished-walks-heading"
-      >
-        <h2 id="finished-walks-heading" class="walk-index-heading">
-          <span class="
-            material-symbols-outlined walk-index-heading-icon
-            walk-index-heading-icon-finished
-          " aria-hidden="true">description</span>
-          完了した散歩
-        </h2>
-
-        <p>まだ散歩の記録はありません。</p>
-      </section>
     <% end %>
 
     <% if active_word_chain_walks.any? %>
@@ -70,6 +55,10 @@
       </div>
     <% else %>
       <div class="walk-index-start-action" data-controller="walk-start">
+        <% if finished_word_chain_walks.empty? %>
+          <p class="walk-index-empty">まだ散歩の記録はありません。</p>
+        <% end %>
+
         <%= button_tag "しりとり散歩をはじめる", type: "button",
                        class: "home-primary-cta walk-start-cta",
                        data: { action: "walk-start#open" } %>
