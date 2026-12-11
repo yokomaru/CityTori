@@ -11,7 +11,7 @@ Rails.application.configure do
     policy.style_src :self, "https://fonts.googleapis.com", "https://cdn.jsdelivr.net", "https://unpkg.com"
     policy.font_src :self, "https://fonts.gstatic.com", "https://cdn.jsdelivr.net"
 
-    img_sources = [ :self, :blob, :data, "https://*.tile.openstreetmap.org" ]
+    img_sources = [ :self, :blob, :data, "https://tile.openstreetmap.org" ]
     if Rails.env.production?
       img_sources << Rails.application.credentials.dig(:cloudflare, :r2, :endpoint)
     end
