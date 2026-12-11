@@ -68,13 +68,13 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
 
       it '自分の散歩にStepを追加できること' do
         expect do
-          post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
+          post word_chain_walk_steps_path(word_chain_walk),
                params: valid_step_params
         end.to change(word_chain_walk.word_chain_walk_steps, :count).by(1)
       end
 
       it 'Step追加後に散歩詳細へリダイレクトされること' do
-        post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
+        post word_chain_walk_steps_path(word_chain_walk),
              params: valid_step_params
 
         expect(response).to redirect_to(word_chain_walk_path(word_chain_walk))
@@ -107,13 +107,13 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
 
       it '記録が追加されないこと' do
         expect do
-          post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
+          post word_chain_walk_steps_path(word_chain_walk),
                params: invalid_step_params
         end.not_to change(WordChainWalkStep, :count)
       end
 
       it 'バリデーションエラー時はステータス422が返却されること' do
-        post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
+        post word_chain_walk_steps_path(word_chain_walk),
              params: invalid_step_params
 
         expect(response).to have_http_status(:unprocessable_content)
@@ -188,13 +188,13 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
 
       it '記録を追加できないこと' do
         expect do
-          post word_chain_walk_word_chain_walk_steps_path(other_word_chain_walk),
+          post word_chain_walk_steps_path(other_word_chain_walk),
               params: valid_step_params
         end.not_to change(WordChainWalkStep, :count)
       end
 
       it '記録を追加しようとした場合は404になること' do
-        post word_chain_walk_word_chain_walk_steps_path(other_word_chain_walk),
+        post word_chain_walk_steps_path(other_word_chain_walk),
             params: valid_step_params
 
         expect(response).to have_http_status(:not_found)
@@ -204,7 +204,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
     context 'んで終わる単語を追加した時' do
       before do
         log_in(user)
-        post word_chain_walk_word_chain_walk_steps_path(word_chain_walk),
+        post word_chain_walk_steps_path(word_chain_walk),
              params: {
                word_chain_walk_step: {
                  word: 'りん',
@@ -237,7 +237,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
         test_cache.increment(rate_limit_cache_key(user), 9, expires_in: 1.minute)
 
         expect do
-          post word_chain_walk_word_chain_walk_steps_path(word_chain_walk), params: valid_step_params
+          post word_chain_walk_steps_path(word_chain_walk), params: valid_step_params
         end.to change(word_chain_walk.word_chain_walk_steps, :count).by(1)
 
         expect(response).to redirect_to(word_chain_walk_path(word_chain_walk))
@@ -249,7 +249,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
         test_cache.increment(rate_limit_cache_key(user), 10, expires_in: 1.minute)
 
         expect do
-          post word_chain_walk_word_chain_walk_steps_path(word_chain_walk), params: valid_step_params
+          post word_chain_walk_steps_path(word_chain_walk), params: valid_step_params
         end.not_to change(WordChainWalkStep, :count)
 
         expect(response).to have_http_status(:too_many_requests)
@@ -261,7 +261,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
         test_cache.increment(rate_limit_cache_key(user), 10, expires_in: 1.minute)
 
         expect do
-          post word_chain_walk_word_chain_walk_steps_path(other_word_chain_walk), params: valid_step_params
+          post word_chain_walk_steps_path(other_word_chain_walk), params: valid_step_params
         end.to change(WordChainWalkStep, :count).by(1)
 
         expect(response).to redirect_to(word_chain_walk_path(other_word_chain_walk))
@@ -294,7 +294,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
 
       log_in(user)
 
-      get word_chain_walk_word_chain_walk_step_path(
+      get word_chain_walk_step_path(
         word_chain_walk,
         word_chain_walk_step
       )
@@ -308,7 +308,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
 
       log_in(user)
 
-      get word_chain_walk_word_chain_walk_step_path(
+      get word_chain_walk_step_path(
         other_word_chain_walk,
         other_word_chain_walk_step
       )
@@ -395,14 +395,14 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       log_in(user)
 
       expect do
-        patch word_chain_walk_word_chain_walk_step_path(word_chain_walk, word_chain_walk_step), params: { word_chain_walk_step: { memo: "更新したメモ" } }
+        patch word_chain_walk_step_path(word_chain_walk, word_chain_walk_step), params: { word_chain_walk_step: { memo: "更新したメモ" } }
       end.to change { word_chain_walk_step.reload.memo }
           .from("赤いりんご")
           .to("更新したメモ")
 
       expect(response).to have_http_status(:see_other)
 
-      expect(response).to redirect_to(word_chain_walk_word_chain_walk_step_path(word_chain_walk, word_chain_walk_step))
+      expect(response).to redirect_to(word_chain_walk_step_path(word_chain_walk, word_chain_walk_step))
     end
 
     it '他人のStep詳細をメモを更新できないこと' do
@@ -411,7 +411,7 @@ RSpec.describe 'WordChainWalkSteps', type: :request do
       log_in(user)
 
       expect do
-        patch word_chain_walk_word_chain_walk_step_path(other_word_chain_walk, other_word_chain_walk_step), params: { word_chain_walk_step: { memo: "更新したメモ" } }
+        patch word_chain_walk_step_path(other_word_chain_walk, other_word_chain_walk_step), params: { word_chain_walk_step: { memo: "更新したメモ" } }
       end.not_to change { other_word_chain_walk_step.reload.memo }
 
       expect(response).to have_http_status(:not_found)

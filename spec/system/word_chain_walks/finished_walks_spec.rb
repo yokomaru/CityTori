@@ -58,7 +58,7 @@ RSpec.describe 'FinishedWalks', type: :system do
     visit word_chain_walk_map_path(word_chain_walk)
 
     within '#walk-map-container' do
-      find("a[href='#{word_chain_walk_word_chain_walk_step_path(word_chain_walk, word_chain_walk_step)}']").click
+      find("a[href='#{word_chain_walk_step_path(word_chain_walk, word_chain_walk_step)}']").click
     end
 
     within '#selected_walk_step' do
@@ -73,7 +73,7 @@ RSpec.describe 'FinishedWalks', type: :system do
 
     visit word_chain_walk_map_path(word_chain_walk)
 
-    word_chain_walk_step_path = word_chain_walk_word_chain_walk_step_path(word_chain_walk, word_chain_walk_step)
+    word_chain_walk_step_path = word_chain_walk_step_path(word_chain_walk, word_chain_walk_step)
 
     within '#walk-map-container' do
       find("a[href='#{word_chain_walk_step_path}']").click
@@ -83,7 +83,7 @@ RSpec.describe 'FinishedWalks', type: :system do
       click_link 'りんご'
     end
 
-    expect(page).to have_current_path(word_chain_walk_word_chain_walk_step_path(word_chain_walk, word_chain_walk_step, from: "map"))
+    expect(page).to have_current_path(word_chain_walk_step_path(word_chain_walk, word_chain_walk_step, from: "map"))
     expect(page).to have_content('りんご')
   end
 end

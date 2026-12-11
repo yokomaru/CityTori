@@ -64,7 +64,7 @@ RSpec.describe "Semantic page structure", type: :request do
       expect(form.at_css("button.walk-delete-button")["data-turbo-confirm"]).to eq("この散歩を削除しますか？")
     end
 
-    get word_chain_walk_word_chain_walk_step_path(walk, step), headers: { "Turbo-Frame" => "selected_walk_step" }
+    get word_chain_walk_step_path(walk, step), headers: { "Turbo-Frame" => "selected_walk_step" }
     expect(document.css("turbo-frame#selected_walk_step h2").size).to eq(1)
   end
 end

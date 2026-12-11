@@ -41,7 +41,7 @@
         <% if @word_chain_walk_step.image.attached? %>
           <section aria-label="記録した写真">
             <%= image_tag(
-                  word_chain_walk_word_chain_walk_step_image_path(@word_chain_walk, @word_chain_walk_step, variant: :detail),
+                  word_chain_walk_step_image_path(@word_chain_walk, @word_chain_walk_step, variant: :detail),
                   alt: "見つけた「#{@word_chain_walk_step.word}」の写真",
                   class: "walk-step-detail-photo block rounded-xl object-contain"
                 ) %>
@@ -60,7 +60,7 @@
               <h2 class="text-lg font-bold text-[#204D49]">メモ</h2>
 
               <%= link_to(@word_chain_walk_step.memo.present? ? "メモを編集" : "メモを追加",
-                          edit_word_chain_walk_word_chain_walk_step_path(@word_chain_walk, @word_chain_walk_step),
+                          edit_word_chain_walk_step_path(@word_chain_walk, @word_chain_walk_step),
                           class: "inline-flex min-h-11 shrink-0 items-center px-2 text-sm font-medium text-[#52645F] underline underline-offset-4 hover:text-[#204D49] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#204D49]") %>
             </div>
 
@@ -88,7 +88,7 @@
             ></div>
 
             <div class="mt-2 text-right text-sm font-medium">
-              <%= button_to word_chain_walk_word_chain_walk_step_location_path(@word_chain_walk, @word_chain_walk_step),
+              <%= button_to word_chain_walk_step_location_path(@word_chain_walk, @word_chain_walk_step),
                             method: :delete,
                             data: {
                               turbo_confirm: "位置情報を削除するため地図が表示されなくなります。よろしいですか？"
