@@ -4,11 +4,7 @@ module GoogleLoginHelper
     OmniAuth.config.mock_auth[:google_oauth2] =
       OmniAuth::AuthHash.new(
         provider: user.provider,
-        uid: user.uid,
-        info: {
-          email: user.email,
-          name: user.name
-        }
+        uid: user.uid
       )
   end
 

@@ -15,16 +15,6 @@ RSpec.describe User, type: :model do
     expect(user).to be_invalid
   end
 
-  it 'emailがなければ無効であること' do
-    user = FactoryBot.build(:user, email: nil)
-    expect(user).to be_invalid
-  end
-
-  it 'nameがなければ無効であること' do
-    user = FactoryBot.build(:user, name: nil)
-    expect(user).to be_invalid
-  end
-
   it '同じproviderとuidの組み合わせは無効であること' do
     FactoryBot.create(:user, provider: 'google_oauth2', uid: '12345')
     user = FactoryBot.build(:user, provider: 'google_oauth2', uid: '12345')
@@ -48,11 +38,7 @@ RSpec.describe User, type: :model do
     let(:auth) do
       OmniAuth::AuthHash.new(
         provider: 'google_oauth2',
-        uid: '12345',
-        info: {
-          email: 'test@example.com',
-          name: 'テストユーザー'
-        }
+        uid: '12345'
       )
     end
 
@@ -61,9 +47,7 @@ RSpec.describe User, type: :model do
         FactoryBot.create(
           :user,
           provider: 'google_oauth2',
-          uid: '12345',
-          email: 'old@example.com',
-          name: '既存ユーザー'
+          uid: '12345'
         )
       user = described_class.find_or_create_from_omniauth!(auth)
       expect(user).to eq(existing_user)
@@ -79,8 +63,6 @@ RSpec.describe User, type: :model do
       user = described_class.find_or_create_from_omniauth!(auth)
       expect(user.provider).to eq('google_oauth2')
       expect(user.uid).to eq('12345')
-      expect(user.email).to eq('test@example.com')
-      expect(user.name).to eq('テストユーザー')
     end
   end
 end

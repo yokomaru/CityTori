@@ -6,11 +6,7 @@ RSpec.describe "Sessions", type: :request do
   let(:auth_hash) do
     OmniAuth::AuthHash.new(
       provider: "google_oauth2",
-      uid: "12345",
-      info: {
-        email: "test@example.com",
-        name: "テストユーザー"
-      }
+      uid: "12345"
     )
   end
 
@@ -43,9 +39,7 @@ RSpec.describe "Sessions", type: :request do
         FactoryBot.create(
           :user,
           provider: "google_oauth2",
-          uid: "12345",
-          email: "old@example.com",
-          name: "既存ユーザー"
+          uid: "12345"
         )
 
       expect {
