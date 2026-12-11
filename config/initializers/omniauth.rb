@@ -7,7 +7,8 @@ Rails.application.config.middleware.use OmniAuth::Builder do
 
   provider :google_oauth2,
           google_credentials[:client_id],
-          google_credentials[:client_secret]
+          google_credentials[:client_secret],
+          scope: "openid,profile"
 end
 
 OmniAuth.config.request_validation_phase = OmniAuth::AuthenticityTokenProtection.new(key: :_csrf_token)
