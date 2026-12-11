@@ -360,6 +360,21 @@ RSpec.describe WordChainWalkStep, type: :model do
     expect(step.errors[:image]).to include("はPNGまたはJPEG形式の画像にしてください")
   end
 
+  it 'WebPをJPEGとして渡しても無効であること' do
+    uploaded_image = Rack::Test::UploadedFile.new(
+      Rails.root.join('app/assets/images/walk-example.webp'),
+      'image/jpeg',
+      original_filename: 'webp.jpg'
+    )
+    step = word_chain_walk.word_chain_walk_steps.build(
+      word: 'りんご',
+      image: uploaded_image
+    )
+
+    expect(step).to be_invalid
+    expect(step.errors[:image]).to include('はPNGまたはJPEG形式の画像にしてください')
+  end
+
   it "完了していない散歩のメモを更新できること" do
     word_chain_walk_step = FactoryBot.create(:word_chain_walk_step, :with_image, word_chain_walk: word_chain_walk, word: 'りんご', memo: 'メモ更新前')
 
@@ -520,6 +535,112 @@ RSpec.describe WordChainWalkStep, type: :model do
         expect(image.get_fields.grep(/gps/i)).to be_empty
         expect(image.get_fields.grep(/exif/i)).to be_empty
         expect(image.get_fields).to include("icc-profile-data")
+      end
+    end
+  end
+
+  describe '#save_with_image' do
+    context '保存できる場合' do
+      it '有効な記録を画像付きで保存するとtrueを返すこと' do
+        uploaded_image = fixture_file_upload(
+          'spec/fixtures/files/test_metadata.jpg',
+          'image/jpeg'
+        )
+        step = word_chain_walk.word_chain_walk_steps.build(
+          word: 'りんご',
+          image: uploaded_image
+        )
+
+        expect(step.save_with_image(uploaded_image)).to be(true)
+        expect(step.reload.image).to be_attached
+      end
+
+      it 'JPEGとして渡されたPNGをPNGとして保存すること' do
+        uploaded_image = Rack::Test::UploadedFile.new(
+          Rails.root.join('spec/fixtures/files/transparent.png'),
+          'image/jpeg',
+          original_filename: 'transparent.jpg'
+        )
+        step = word_chain_walk.word_chain_walk_steps.build(
+          word: 'りんご',
+          image: uploaded_image
+        )
+
+        step.save_with_image(uploaded_image)
+
+        saved_image = step.reload.image
+        expect(saved_image.filename.to_s).to eq('transparent.png')
+        expect(saved_image.blob.content_type).to eq('image/png')
+      end
+
+      it '「ん」で終わることばを保存すると散歩が完了すること' do
+        uploaded_image = fixture_file_upload(
+          'spec/fixtures/files/test_metadata.jpg',
+          'image/jpeg'
+        )
+        step = word_chain_walk.word_chain_walk_steps.build(
+          word: 'りぼん',
+          image: uploaded_image
+        )
+
+        expect(step.save_with_image(uploaded_image)).to be(true)
+        expect(step.reload.image.download).not_to be_empty
+        expect(word_chain_walk.reload).to be_finished
+      end
+
+      it '末尾の伸ばし棒を除くと「ん」で終わることばを保存すると散歩が完了すること' do
+        uploaded_image = fixture_file_upload(
+          'spec/fixtures/files/test_metadata.jpg',
+          'image/jpeg'
+        )
+        step = word_chain_walk.word_chain_walk_steps.build(
+          word: 'りぼんー',
+          image: uploaded_image
+        )
+
+        expect(step.save_with_image(uploaded_image)).to be(true)
+        expect(step.reload.image.download).not_to be_empty
+        expect(word_chain_walk.reload).to be_finished
+      end
+    end
+
+    context '保存できない場合' do
+      it 'バリデーションエラーがある場合はfalseを返すこと' do
+        step = word_chain_walk.word_chain_walk_steps.build(word: 'りんご')
+
+        expect(step.save_with_image(nil)).to be(false)
+      end
+
+      it 'ImageMetadataRemoverでVips::Errorが発生した場合はfalseを返すこと' do
+        uploaded_image = fixture_file_upload('spec/fixtures/files/test_metadata.jpg', 'image/jpeg')
+        step = word_chain_walk.word_chain_walk_steps.build(word: 'りんご', image: uploaded_image)
+
+        remover = instance_double(ImageMetadataRemover)
+        allow(ImageMetadataRemover).to receive(:new).and_return(remover)
+        allow(remover).to receive(:call).and_raise(Vips::Error)
+
+        expect(step.save_with_image(uploaded_image)).to be(false)
+      end
+
+      it '散歩の完了に失敗した場合は記録も保存されないこと' do
+        word_chain_walk.update!(started_at: 1.day.from_now)
+
+        uploaded_image = fixture_file_upload(
+          'spec/fixtures/files/test_metadata.jpg',
+          'image/jpeg'
+        )
+        step = word_chain_walk.word_chain_walk_steps.build(
+          word: 'りぼん',
+          image: uploaded_image
+        )
+
+        expect do
+          expect(step.save_with_image(uploaded_image)).to be(false)
+        end.not_to change(described_class, :count)
+
+        expect(word_chain_walk).not_to be_finished
+        expect(word_chain_walk.reload).not_to be_finished
+        expect(step.errors[:base]).to include('ことばを保存できませんでした')
       end
     end
   end
