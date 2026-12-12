@@ -1,8 +1,10 @@
 <img src="app/assets/images/top-logo.png" alt="CityTori" width="600">
 
+# CityTori
+
 ## サービス概要
 
-CityToriは、街で見つけたものを写真に撮り、しりとりをしながら街歩きを楽しむサービスです。
+街で見つけたものを写真に撮り、しりとりをしながら街歩きを楽しむサービスです。
 
 スマートフォンで写真とことばを記録し、散歩のあとにタイムラインや地図で振り返れます。散歩の記録はPCでも閲覧できます。
 
@@ -72,22 +74,19 @@ RSpecのみ実行する場合は[テスト](#テスト)へ進んでください�
 
 Google Cloudで「ウェブ アプリケーション」のOAuthクライアントを作成し、承認済みのリダイレクトURIに `http://localhost:3000/auth/google_oauth2/callback` を登録します。
 
-初回のみ、既存のファイルを退避して開発用の認証情報を作成します。別環境の `RAILS_MASTER_KEY` は先に解除してください。
+以下のコマンドで開発用の認証情報を設定します。
 
 ```sh
-mv config/credentials/development.yml.enc config/credentials/development.yml.enc.bak
-VISUAL=vi bin/rails credentials:edit --environment development
+bin/rails credentials:edit --environment development
 ```
 
-ターミナルにviが開いたら、`i` で入力モードに切り替え、以下の形式で認証情報を入力します。`Esc` を押し、`:wq` と入力してEnterで保存・終了します。
+Google Cloudで取得したIDとシークレットを入力して保存します。
 
 ```yaml
 google:
   client_id: "Google OAuthのクライアントID"
   client_secret: "Google OAuthのクライアントシークレット"
 ```
-
-退避したファイル、開発用の認証情報と鍵はコミットしないでください。
 
 ### 3. 起動
 
