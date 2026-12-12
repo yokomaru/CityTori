@@ -4,31 +4,23 @@
 
 CityToriは、街で見つけたものを写真に撮り、しりとりをしながら街歩きを楽しむサービスです。
 
-散歩を始めると、最初の文字がランダムに決まります。
-その文字から始まるものを街で探し、写真とひらがなのことばで記録します。
-記録したことばの最後の文字をもとに、次に探す文字が決まります。
+スマートフォンで写真とことばを記録し、散歩のあとにタイムラインや地図で振り返れます。散歩の記録はPCでも閲覧できます。
 
-散歩のあとは、写真とことばをタイムラインで振り返ったり、見つけた場所を地図で確認したりできます。
+[CityToriを開く](https://citytori.com)
 
-写真を撮りながら遊ぶため、スマートフォンでの利用をおすすめします。
-散歩の記録はPCからも閲覧できます。
-
-## サービスURL
-
-[https://citytori.com](https://citytori.com)
-
-## 使い方と主な機能
+## 使い方
 
 ### 散歩を始める
 
-Googleアカウントでログインして散歩を始めると、画面に次に探す文字が表示されます。
+Googleアカウントでログインして散歩を始めます。最初の文字はランダムに決まります。
 
 <img width="500" alt="次に探す文字を表示した散歩中の画面" src="docs/screenshots/2026-11-05/walk-in-progress.png">
 
 ### 写真とことばを記録する
 
-見つけたものの名前や、看板・張り紙に書かれたことばをひらがなで入力します。メモは記録したあとでも追加・編集できます。
-位置情報は記録ごとに残すかどうかを選べます。保存したあとでも、写真やことばを残したまま位置情報だけを削除できます。
+表示された文字から始まるものを探し、写真を撮って名前をひらがなで記録します。ことばの最後の文字をもとに、次に探す文字が決まります。
+
+メモはあとから編集できます。位置情報を残すかは記録ごとに選べ、保存後も位置情報だけを削除できます。
 
 <img width="500" alt="写真・ことば・メモを入力する記録フォーム" src="docs/screenshots/2026-11-05/step-form.png">
 
@@ -36,8 +28,9 @@ Googleアカウントでログインして散歩を始めると、画面に次�
 
 散歩は好きなタイミングで終了できます。「ん」で終わることばを記録した場合も終了します。地図には、位置情報を残した記録が表示されます。
 
-<img width="360" alt="散歩の記録を時系列で見るタイムライン" src="docs/screenshots/2026-11-05/walk-timeline.png">
-<img width="360" alt="散歩中に記録した場所を示す地図" src="docs/screenshots/2026-11-05/walk-map.png">
+<img width="500" alt="散歩の記録を時系列で見るタイムライン" src="docs/screenshots/2026-11-05/walk-timeline.png">
+
+<img width="500" alt="散歩中に記録した場所を示す地図" src="docs/screenshots/2026-11-05/walk-map.png">
 
 詳しくは[遊び方](https://citytori.com/how-to-play)をご覧ください。
 
@@ -46,16 +39,15 @@ Googleアカウントでログインして散歩を始めると、画面に次�
 | 分類 | 技術 |
 | --- | --- |
 | バックエンド | Ruby 4.0.10、Ruby on Rails 8.1.4.1 |
-| フロントエンド | Hotwire（Turbo / Stimulus）、Tailwind CSS 4.3.3 |
+| フロントエンド | Hotwire（Turbo / Stimulus）、Tailwind CSS |
 | データベース | PostgreSQL 18 |
 | 認証 | Google OAuth 2.0（OmniAuth） |
-| 画像圧縮・管理・保存 | Compressor.js、Active Storage、libvips、Cloudflare R2 |
+| 画像処理・保存 | Compressor.js、libvips、Active Storage、Cloudflare R2 |
 | 位置情報・地図 | Geolocation API、Leaflet、OpenStreetMap |
 | バックグラウンドジョブ | Solid Queue |
-| インフラ・デプロイ | さくらのVPS、Docker、Kamal |
-| CI/CD・エラー監視 | GitHub Actions、Sentry |
+| インフラ・デプロイ | さくらのVPS、Docker、Kamal、GitHub Actions |
 | テスト | RSpec、Capybara、Selenium WebDriver |
-| Lint・フォーマット | RuboCop、ESLint、Prettier、Herb Linter、Herb Formatter |
+| Linter | RuboCop、ESLint、Herb Linter |
 
 ## 環境構築
 
@@ -63,41 +55,31 @@ Googleアカウントでログインして散歩を始めると、画面に次�
 
 Ruby（[.ruby-version](.ruby-version)参照）、Bundler、PostgreSQL 18、libvips、Node.js（[.nvmrc](.nvmrc)参照）・npmが必要です。
 
-PostgreSQLは、既定ではOSのユーザー名で接続します。PostgreSQLを起動し、同名のロールで開発用・テスト用のデータベースを作成できるようにしてください。
+PostgreSQLを起動し、OSのユーザー名と同名のロールにDB作成権限を付けてください。
 
 ### 1. リポジトリの取得
 
 ```sh
-git clone https://github.com/yokomaru/citytori.git
-cd citytori
+git clone https://github.com/yokomaru/CityTori.git
+cd CityTori
 bundle install
 npm ci
 ```
 
-RSpecのみ実行する場合は、Google OAuthの設定と開発サーバーの起動を省略して「[テスト](#テスト)」に進めます。
+RSpecのみ実行する場合は[テスト](#テスト)へ進んでください。
 
-### 2. 開発用credentialsの準備
+### 2. Googleログインの設定
 
-Googleログインの認証情報はRails credentialsで管理しています。
-開発環境では写真をローカルに保存します。Cloudflare R2とSentryの認証情報の設定は不要です。
+Google Cloudで「ウェブ アプリケーション」のOAuthクライアントを作成し、承認済みのリダイレクトURIに `http://localhost:3000/auth/google_oauth2/callback` を登録します。
 
-`bin/setup`を実行する前に、以下の開発環境用ファイルを準備してください。
-
-- `config/credentials/development.yml.enc`：暗号化された認証情報
-- `config/credentials/development.key`：復号するための鍵
-
-リポジトリには `development.yml.enc` が含まれていますが、復号用の鍵は含まれていません。
-
-Google CloudでOAuthクライアントを「ウェブ アプリケーション」として作成し、自分のクライアントIDとクライアントシークレットを取得してください。
-
-初回clone後は、既存の暗号化ファイルを退避し、自分用の開発credentialsを作成します。`development.key`がない場合は、鍵も自動生成されます。
+初回のみ、既存のファイルを退避して開発用の認証情報を作成します。別環境の `RAILS_MASTER_KEY` は先に解除してください。
 
 ```sh
 mv config/credentials/development.yml.enc config/credentials/development.yml.enc.bak
-EDITOR="vi" bin/rails credentials:edit --environment development
+VISUAL=vi bin/rails credentials:edit --environment development
 ```
 
-開いたエディタに以下の認証情報を設定して保存してください。
+ターミナルにviが開いたら、`i` で入力モードに切り替え、以下の形式で認証情報を入力します。`Esc` を押し、`:wq` と入力してEnterで保存・終了します。
 
 ```yaml
 google:
@@ -105,31 +87,15 @@ google:
   client_secret: "Google OAuthのクライアントシークレット"
 ```
 
-また、Google Cloudの「承認済みのリダイレクトURI」に以下を登録してください。
+退避したファイル、開発用の認証情報と鍵はコミットしないでください。
 
-```text
-http://localhost:3000/auth/google_oauth2/callback
-```
-
-※ この準備は初回のみ必要です。別の環境用の`RAILS_MASTER_KEY`を設定している場合は、作成前に`unset RAILS_MASTER_KEY`で解除してください。
-
-※ 退避した`.bak`ファイル、`development.key`、認証情報の平文、自分用に生成した`development.yml.enc`はGitにコミットしないでください。
-
-### 3. セットアップ・起動
+### 3. 起動
 
 ```sh
 bin/setup
 ```
 
-DBの準備後、RailsサーバーとTailwind CSSの監視ビルドが起動します。
-
-起動後、http://localhost:3000 にアクセスします。
-
-次回以降は以下で起動できます。
-
-```sh
-bin/dev
-```
+起動後、http://localhost:3000 を開きます。次回からは `bin/dev` で起動できます。
 
 ## テスト
 
@@ -138,11 +104,6 @@ bin/dev
 ```sh
 RAILS_ENV=test bin/rails db:prepare
 RAILS_ENV=test bin/rails tailwindcss:build
-```
-
-テストを実行します。
-
-```sh
 bundle exec rspec
 ```
 
