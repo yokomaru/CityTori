@@ -1,9 +1,9 @@
-<% set_meta_tags title: "散歩の記録", description: "CityToriで記録したしりとり散歩の一覧です。進行中の散歩と完了した散歩を確認できます。", noindex: true %> <%# herb:disable erb-no-unused-expressions %>
+<% set_meta_tags title: "これまでの散歩", description: "CityToriで記録したしりとり散歩の一覧です。進行中の散歩と完了した散歩を確認できます。", noindex: true %> <%# herb:disable erb-no-unused-expressions %>
 <% finished_word_chain_walks, active_word_chain_walks = @word_chain_walks.partition(&:finished?) %>
 
 <div class="walk-index-page">
   <div class="walk-index-content">
-    <h1 class="walk-index-title">散歩の記録</h1>
+    <h1 class="walk-index-title">これまでの散歩</h1>
 
     <% if active_word_chain_walks.any? %>
       <section
@@ -35,7 +35,7 @@
             material-symbols-outlined walk-index-heading-icon
             walk-index-heading-icon-finished
           " aria-hidden="true">description</span>
-          これまでの散歩
+          完了した散歩
         </h2>
 
         <ul class="walk-index-list" role="list">
@@ -46,21 +46,6 @@
           <% end %>
         </ul>
       </section>
-    <% elsif active_word_chain_walks.empty? %>
-      <section
-        class="walk-index-empty"
-        aria-labelledby="finished-walks-heading"
-      >
-        <h2 id="finished-walks-heading" class="walk-index-heading">
-          <span class="
-            material-symbols-outlined walk-index-heading-icon
-            walk-index-heading-icon-finished
-          " aria-hidden="true">description</span>
-          これまでの散歩
-        </h2>
-
-        <p>まだ散歩の記録はありません。</p>
-      </section>
     <% end %>
 
     <% if active_word_chain_walks.any? %>
@@ -70,6 +55,10 @@
       </div>
     <% else %>
       <div class="walk-index-start-action" data-controller="walk-start">
+        <% if finished_word_chain_walks.empty? %>
+          <p class="walk-index-empty">まだ散歩の記録はありません。</p>
+        <% end %>
+
         <%= button_tag "しりとり散歩をはじめる", type: "button",
                        class: "home-primary-cta walk-start-cta",
                        data: { action: "walk-start#open" } %>

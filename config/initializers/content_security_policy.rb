@@ -11,7 +11,7 @@ Rails.application.configure do
     policy.style_src :self, "https://fonts.googleapis.com", "https://cdn.jsdelivr.net", "https://unpkg.com"
     policy.font_src :self, "https://fonts.gstatic.com", "https://cdn.jsdelivr.net"
 
-    img_sources = [ :self, :blob, :data, "https://*.tile.openstreetmap.org" ]
+    img_sources = [ :self, :blob, :data, "https://tile.openstreetmap.org" ]
     if Rails.env.production?
       img_sources << Rails.application.credentials.dig(:cloudflare, :r2, :endpoint)
     end
@@ -21,8 +21,10 @@ Rails.application.configure do
     policy.object_src :none
     policy.base_uri :self
     policy.frame_ancestors :none
-    report_uri = Rails.application.credentials.dig(:sentry, :report_uri)
-    policy.report_uri report_uri if report_uri.present?
+    if Rails.env.production?
+      report_uri = Rails.application.credentials.dig(:sentry, :report_uri)
+      policy.report_uri report_uri if report_uri.present?
+    end
   end
 
   config.content_security_policy_nonce_generator = ->(_request) { SecureRandom.base64(16) }

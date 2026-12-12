@@ -709,8 +709,7 @@ main:has(.walk-index-page) {
   line-height: 1.2;
 }
 
-.walk-index-section,
-.walk-index-empty {
+.walk-index-section {
   margin-top: 40px;
 }
 
@@ -941,17 +940,18 @@ main:has(.walk-index-page) {
   background-color: #cc491c;
 }
 
-.walk-index-empty {
-  padding: 24px;
+.walk-index-start-action:has(> .walk-index-empty) {
+  margin-top: 16px;
+  padding: 24px 16px;
   border: 1px solid #c9dbd7;
   border-radius: 12px;
   background: #fff;
-  color: #52645f;
 }
 
-.walk-index-empty > p {
-  margin: 12px 0 0;
-  font-size: 0.9375rem;
+.walk-index-empty {
+  margin: 0 0 40px;
+  color: #52645f;
+  font-size: 1rem;
 }
 
 .walk-index-start-button {
@@ -1445,8 +1445,7 @@ main:has(.walk-step-detail-page) {
     padding: 56px 32px 80px;
   }
 
-  .walk-index-section,
-  .walk-index-empty {
+  .walk-index-section {
     margin-top: 48px;
   }
 

@@ -8,9 +8,10 @@ export default class extends Controller {
   connect() {
     if (this.positionsValue.length === 0) return;
     this.map = L.map(this.placeholderTarget);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: "&copy; OpenStreetMap contributors",
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(this.map);
 
     const bounds = L.latLngBounds(
