@@ -8,7 +8,7 @@
 
 スマートフォンで写真とことばを記録し、散歩のあとにタイムラインや地図で振り返れます。散歩の記録はPCでも閲覧できます。
 
-[CityToriを開く](https://citytori.com)
+https://citytori.com
 
 ## 使い方
 
@@ -46,8 +46,7 @@ Googleアカウントでログインして散歩を始めます。最初の文�
 | 認証 | Google OAuth 2.0（OmniAuth） |
 | 画像処理・保存 | Compressor.js、libvips、Active Storage、Cloudflare R2 |
 | 位置情報・地図 | Geolocation API、Leaflet、OpenStreetMap |
-| バックグラウンドジョブ | Solid Queue |
-| インフラ・デプロイ | さくらのVPS、Docker、Kamal、GitHub Actions |
+| インフラ・デプロイ | さくらのVPS、Kamal、GitHub Actions |
 | テスト | RSpec、Capybara、Selenium WebDriver |
 | Linter | RuboCop、ESLint、Herb Linter |
 
